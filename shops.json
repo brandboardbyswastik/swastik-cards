@@ -1,0 +1,26 @@
+{
+  "demo": {
+    "shopName": "BrandBoard By Swastik",
+    "category": "Premium Partner",
+    "logoLetter": "B",
+    "logoUrl": "",
+    "ownerWhatsApp": "918955237337",
+    "totalStamps": 5,
+    "rewardText": "Free treat of your choice",
+    "rewardEmoji": "🎁",
+    "instagramUrl": "https://www.instagram.com/brandboardbyswastik/",
+    "googleReviewUrl": "https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review"
+  },
+  "blue-coffee": {
+    "shopName": "Blue Coffee Cafe",
+    "category": "Cafe",
+    "logoLetter": "B",
+    "logoUrl": "",
+    "ownerWhatsApp": "919876543210",
+    "totalStamps": 5,
+    "rewardText": "1 Free Cold Coffee",
+    "rewardEmoji": "☕",
+    "instagramUrl": "https://www.instagram.com/brandboardbyswastik/",
+    "googleReviewUrl": "https://g.page/r/YOUR_GOOGLE_REVIEW_LINK/review"
+  }
+}
