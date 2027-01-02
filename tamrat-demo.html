@@ -1,0 +1,3262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TAMRAT STORE™ — Customer QR Card &amp; Owner Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #141311;
+      --black-soft: #1E1C19;
+      --gold: #DFC27B;
+      --gold-mid: #C69E4B;
+      --gold-dark: #8E6D25;
+      --crimson: #A41E1E;
+      --bg: #F6F5F2;
+      --card: #FFFFFF;
+      --text: #171614;
+      --muted: #6F6D68;
+      --border: #EAE6DD;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E9E6DF;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* TOP DEMO CONTROL BAR */
+    .topbar {
+      background: #11100E;
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--gold-mid);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 80;
+    }
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #191816;
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .topbar-title strong { display: block; font-size: 14px; font-weight: 800; letter-spacing: 0.02em; }
+    .topbar-title span { display: block; font-size: 11px; color: var(--gold); }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .topbar-select {
+      background: #1F1D1A;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(223, 194, 123, 0.55);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+    .topbar-btn {
+      background: #1F1D1A;
+      color: var(--gold);
+      border: 1.5px solid rgba(223, 194, 123, 0.55);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+    .topbar-btn:hover { background: #2B2823; }
+    .topbar-btn.gold-solid {
+      background: linear-gradient(135deg, #E8CE8B 0%, #C69E4B 100%);
+      color: #11100E;
+      border-color: #E8CE8B;
+    }
+
+    /* MAIN SPLIT WORKSPACE */
+    .workspace {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 1040px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .owner-panel { width: 100%; }
+    }
+
+    /* LEFT: CUSTOMER MOBILE PHONE FRAME */
+    .phone-column {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 78px;
+    }
+    @media (max-width: 1040px) {
+      .phone-column { position: static; }
+    }
+
+    .col-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5C5953;
+    }
+
+    .phone-shell {
+      width: 100%;
+      height: 760px;
+      max-height: calc(100vh - 115px);
+      min-height: 620px;
+      background: var(--bg);
+      border-radius: 40px;
+      border: 8px solid #1B1A18;
+      box-shadow: 0 24px 60px rgba(17, 16, 14, 0.22), 0 0 0 2px rgba(223, 194, 123, 0.35);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .phone-scroll {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-bottom: 104px;
+      scrollbar-width: thin;
+    }
+
+    /* HERO HEADER INSIDE PHONE */
+    .hero {
+      background: linear-gradient(180deg, #191816 0%, #11100E 100%);
+      color: #FFFFFF;
+      padding: 22px 20px 26px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      border-bottom: 2.5px solid var(--gold-mid);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.15);
+    }
+
+    .shop-row {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+    .shop-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #141311;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 0 0 2px rgba(223, 194, 123, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .shop-info strong { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+    .shop-info span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 3px;
+    }
+
+    .stamp-count { font-size: 29px; font-weight: 800; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #B98E39 0%, #F1D996 55%, #D3AC57 100%);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* PHONE CONTENT CARDS */
+    .phone-body {
+      padding: 15px 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 5px 18px rgba(20, 19, 17, 0.045);
+      border: 1px solid var(--border);
+    }
+    .card-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #7D7A74;
+      margin-bottom: 14px;
+    }
+
+    .treat-row { display: flex; align-items: center; gap: 13px; }
+    .treat-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: #171512;
+      border: 1.5px solid rgba(198, 158, 75, 0.45);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .treat-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .treat-text small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 2px;
+    }
+    .treat-text strong { display: block; font-size: 15px; font-weight: 800; line-height: 1.25; }
+    .treat-text span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* STAMPS */
+    .stamps-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    .stamps-row.multi-row { justify-content: center; gap: 10px; }
+    .stamp-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.8px dashed #CFC9BC;
+      background: #FAF9F6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #A59E91;
+      transition: all 0.25s ease;
+    }
+    .stamp-circle.filled {
+      background: radial-gradient(circle at 35% 30%, #2B2925 0%, #11100E 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 2px #141311, 0 0 0 3.5px var(--gold-mid), 0 5px 12px rgba(0, 0, 0, 0.18);
+      color: #FFFFFF;
+    }
+
+    .status-text {
+      text-align: center;
+      font-size: 13px;
+      color: #4B4944;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+    .status-text strong { color: #8A1818; font-weight: 800; }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13.5px 16px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #1E1C19 0%, #11100E 100%);
+      color: #EAD090;
+      border: 2px solid var(--gold-mid);
+      box-shadow: 0 7px 18px rgba(17, 16, 14, 0.18);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, opacity 0.15s ease;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary.pending-state {
+      background: linear-gradient(180deg, #3A2F16 0%, #241D0E 100%);
+      color: #F6DF9F;
+      border-style: dashed;
+    }
+    .btn-primary.gold-cta {
+      background: linear-gradient(135deg, #F0D68F 0%, #C69E4B 100%);
+      color: #11100E;
+      border-color: #B48A34;
+    }
+
+    .btn-ghost {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 8px 12px;
+      margin-top: 4px;
+    }
+
+    /* SOCIAL LINKS */
+    .action-list { display: flex; flex-direction: column; gap: 9px; }
+    .action-link {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: #FAF9F6;
+      color: var(--text);
+      border: 1px solid #EAE6DD;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .action-left { display: flex; align-items: center; gap: 10px; }
+    .action-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid #EAE6DD;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* EXPLORE HIGH-RES LOOKBOOK GRID */
+    .cat-pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .cat-pills::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #5C5953;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--black);
+      color: var(--gold);
+      border-color: var(--gold-mid);
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+    }
+    .lookbook-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 5px 15px rgba(17, 16, 14, 0.045);
+      display: flex;
+      flex-direction: column;
+    }
+    .lookbook-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #1A1816;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .lookbook-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .lookbook-img-wrap:hover img { transform: scale(1.04); }
+    .hd-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(17, 16, 14, 0.78);
+      backdrop-filter: blur(6px);
+      color: var(--gold);
+      border: 1px solid rgba(223, 194, 123, 0.45);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(17, 16, 14, 0.72);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lookbook-info {
+      padding: 10px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lookbook-cat {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+    .lookbook-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .lookbook-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .lookbook-price {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--black);
+    }
+
+    /* PROFILE VIP PASS */
+    .member-pass {
+      background: linear-gradient(145deg, #1E1C18 0%, #100F0D 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 18px;
+      border: 1.5px solid var(--gold-mid);
+      box-shadow: 0 12px 28px rgba(17, 16, 14, 0.22);
+    }
+    .pass-top {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .pass-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F1D996 0%, #B88C32 100%);
+      color: #11100E;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid #FFFFFF;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 0 0 2px rgba(223, 194, 123, 0.55);
+    }
+    .pass-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pass-info strong { display: block; font-size: 17px; font-weight: 800; }
+    .pass-info span { display: block; font-size: 12px; color: #CFCBC2; margin-top: 2px; }
+    .pass-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 13px;
+      gap: 10px;
+    }
+    .tier-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      border: 1px solid rgba(223, 194, 123, 0.5);
+      background: rgba(223, 194, 123, 0.1);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .pass-edit-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .stats-3-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+    .stat-mini {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .stat-mini strong { display: block; font-size: 19px; font-weight: 800; color: var(--black); }
+    .stat-mini span {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .timeline { display: flex; flex-direction: column; gap: 11px; }
+    .timeline-item { display: flex; align-items: flex-start; gap: 10px; }
+    .timeline-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px var(--green-bg);
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .timeline-dot.gold {
+      background: var(--gold-mid);
+      box-shadow: 0 0 0 3px #FBF3DC;
+    }
+    .timeline-text strong { display: block; font-size: 12.5px; font-weight: 700; }
+    .timeline-text span { display: block; font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    /* FLOATING BOTTOM NAV INSIDE PHONE */
+    .phone-bottom-nav-wrap {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 40;
+      pointer-events: none;
+    }
+    .phone-bottom-nav {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      border: 1px solid rgba(230, 226, 218, 0.95);
+      box-shadow: 0 12px 30px rgba(17, 16, 14, 0.14);
+      display: grid;
+      grid-template-columns: 1fr 1fr 68px 1fr 1fr;
+      align-items: center;
+      padding: 7px 5px;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      color: #6B6862;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 2px;
+      position: relative;
+    }
+    .nav-btn.active { color: #11100E; font-weight: 800; }
+    .nav-dot {
+      position: absolute;
+      top: 2px;
+      right: calc(50% - 13px);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold-mid);
+      display: none;
+    }
+    .nav-dot.show { display: block; }
+    .nav-center-slot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 40px;
+    }
+    .nav-scan-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #BD2626 0%, #861414 70%, #680D0D 100%);
+      border: 3px solid var(--gold);
+      box-shadow: 0 8px 18px rgba(134, 20, 20, 0.36), 0 0 0 4px #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translateY(-9px);
+      transition: transform 0.14s ease;
+    }
+    .nav-scan-btn:active { transform: translateY(-7px) scale(0.95); }
+
+    /* RIGHT: OWNER ADMIN DASHBOARD */
+    .owner-panel {
+      background: #FFFFFF;
+      border-radius: 26px;
+      border: 1px solid #DFDBD2;
+      box-shadow: 0 12px 36px rgba(17, 16, 14, 0.07);
+      overflow: hidden;
+    }
+    .owner-header {
+      background: linear-gradient(135deg, #191816 0%, #11100E 100%);
+      color: #FFFFFF;
+      padding: 20px 22px;
+      border-bottom: 2px solid var(--gold-mid);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .owner-header h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.015em; }
+    .owner-header p { font-size: 12.5px; color: #C9C4B8; margin-top: 3px; }
+
+    .owner-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      padding: 16px 20px;
+      background: #FAF9F6;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .owner-stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    .owner-stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+    .owner-stat-card small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .owner-stat-card strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--black);
+    }
+    .owner-stat-card.highlight { border-color: var(--gold-mid); background: #FFFDF7; }
+
+    .owner-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 14px 20px 0;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+    }
+    .owner-tab {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 14px 12px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .owner-tab.active {
+      color: var(--black);
+      border-bottom-color: var(--gold-mid);
+    }
+    .tab-badge {
+      background: #DC2626;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    .owner-content { padding: 20px; }
+    .section-heading {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6B6862;
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .empty-box {
+      background: #FAF9F6;
+      border: 1.5px dashed #DBD6CB;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .req-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .req-card.new-cust { border-left: 4px solid var(--gold-mid); background: #FFFDF8; }
+    .req-card.redeem-req { border-left: 4px solid var(--crimson); background: #FFF9F9; }
+    .req-name { font-size: 15px; font-weight: 800; color: var(--black); }
+    .req-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .req-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .req-badge.new { background: #FEF3C7; color: #92400E; }
+    .req-badge.returning { background: #EEF2FF; color: #3730A3; }
+    .req-badge.redeem { background: #FEE2E2; color: #991B1B; }
+
+    .req-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-approve {
+      background: #15803D;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-decline {
+      background: #FEE2E2;
+      color: #991B1B;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .log-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      background: #FAF9F6;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+    .approved-pill {
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* OWNER CUSTOMER LIST & SEARCH */
+    .search-bar {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      border: 1.5px solid #DDD8CE;
+      background: #FAF9F6;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .search-bar:focus { border-color: var(--black); background: #FFFFFF; }
+
+    .cust-row-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .cust-row-card.active-on-phone {
+      border-color: var(--gold-mid);
+      background: #FFFDF7;
+      box-shadow: 0 4px 14px rgba(198, 158, 75, 0.14);
+    }
+    .vip-badge {
+      background: var(--black);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .mini-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      flex-wrap: wrap;
+    }
+    .mini-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px dashed #C7C1B5;
+      font-size: 10px;
+      font-weight: 800;
+      color: #8E897E;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mini-dot.filled {
+      background: var(--black);
+      border: 1.5px solid var(--gold-mid);
+      color: var(--gold);
+    }
+
+    .owner-cust-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F1D996 0%, #B88C32 100%);
+      color: #11100E;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--gold-mid);
+      overflow: hidden;
+    }
+    .owner-cust-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .btn-small {
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid #DCD7CC;
+      background: #FAF9F6;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-small.dark { background: var(--black); color: #FFFFFF; border-color: var(--black); }
+    .btn-small.gold { background: #FBF3DC; color: #7C5B12; border-color: rgba(198, 158, 75, 0.55); }
+    .btn-small.danger { background: #FEE2E2; color: #991B1B; border-color: #FECACA; }
+
+    /* CATALOG & IMAGE UPLOADER */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 760px) {
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+    .panel-box {
+      background: #FAF9F6;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .panel-box h4 { font-size: 14.5px; font-weight: 800; margin-bottom: 12px; }
+
+    .form-group { margin-bottom: 11px; text-align: left; }
+    .form-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #46433E;
+      margin-bottom: 5px;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #DED9CF;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--black); }
+
+    .file-drop-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--black);
+      color: var(--gold);
+      border: 1.5px solid var(--gold-mid);
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .upload-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 8px;
+      margin-bottom: 10px;
+    }
+    .upload-thumb {
+      width: 64px;
+      height: 76px;
+      border-radius: 12px;
+      background: #1B1917;
+      border: 1.5px solid var(--gold-mid);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #A8A295;
+      font-size: 10px;
+      text-align: center;
+      padding: 4px;
+    }
+    .upload-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .res-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 4px;
+    }
+
+    .owner-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .owner-prod-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .owner-prod-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #191816;
+      overflow: hidden;
+    }
+    .owner-prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .owner-prod-body {
+      padding: 11px 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    /* PROFILE PHOTO UPLOADER & LOCKED INPUTS */
+    .profile-photo-uploader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 14px;
+      border-radius: 16px;
+      background: #FAF9F6;
+      border: 1.5px dashed #D8D1C3;
+    }
+    .profile-avatar-preview {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #F1D996 0%, #B88C32 100%);
+      color: #11100E;
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid var(--gold-mid);
+      box-shadow: 0 6px 18px rgba(17, 16, 14, 0.14);
+      overflow: hidden;
+    }
+    .profile-avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .locked-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .locked-input-wrap input { width: 100%; padding-right: 36px; }
+    .locked-input-wrap input:disabled,
+    .locked-input-wrap input[readonly] {
+      background: #F1EFEA;
+      color: #6E6C66;
+      border-color: #E2DED5;
+      cursor: not-allowed;
+    }
+    .lock-icon-right {
+      position: absolute;
+      right: 12px;
+      color: #8C8880;
+      display: none;
+      pointer-events: none;
+    }
+    .lock-icon-right.show { display: inline-flex; }
+
+    .lock-notice {
+      display: none;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: #FBF6E8;
+      border: 1px solid rgba(198, 158, 75, 0.45);
+      color: #6B4F12;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    .lock-notice.show { display: flex; }
+
+    /* MODALS */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 16, 14, 0.68);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 26px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.34);
+      border: 1px solid var(--border);
+    }
+    .modal-box h3 { font-size: 19px; font-weight: 800; margin-bottom: 6px; }
+    .modal-box p { font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 16px; }
+
+    /* SCRATCH CARD MODAL */
+    .scratch-stage {
+      position: relative;
+      width: 100%;
+      height: 185px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 2.5px solid var(--gold-mid);
+      background: linear-gradient(145deg, #1A1815 0%, #0E0D0B 100%);
+      margin-bottom: 14px;
+      user-select: none;
+      touch-action: none;
+    }
+    .scratch-under {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: #FFFFFF;
+      text-align: center;
+    }
+    .scratch-under small {
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .scratch-under strong {
+      font-size: 19px;
+      font-weight: 800;
+      color: #FFF4D4;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .voucher-pill {
+      background: rgba(223, 194, 123, 0.16);
+      border: 1px dashed var(--gold);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* FULL-SCREEN LIGHTBOX */
+    .lightbox-box {
+      width: 100%;
+      max-width: 520px;
+      background: #141311;
+      color: #FFFFFF;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid var(--gold-mid);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      text-align: left;
+    }
+    .lightbox-img {
+      width: 100%;
+      max-height: 66vh;
+      object-fit: cover;
+      display: block;
+      background: #0D0C0B;
+    }
+    .lightbox-footer {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* QR STANDEE PREVIEW */
+    .standee-card {
+      background: linear-gradient(160deg, #1B1916 0%, #0E0D0B 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 24px 20px;
+      border: 2.5px solid var(--gold);
+      margin-bottom: 14px;
+    }
+    .qr-white-box {
+      width: 166px;
+      height: 166px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 12px;
+      margin: 14px auto;
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #141311;
+      color: #F0D68F;
+      border: 1.5px solid var(--gold-mid);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      z-index: 250;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <!-- TOP DEMO CONTROL BAR -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="topbar-logo">TAMRAT</div>
+      <div class="topbar-title">
+        <strong>TAMRAT STORE™ • Alwar</strong>
+        <span>Customer QR Loyalty Card + Live Owner Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-controls">
+      <select id="customerSwitcher" class="topbar-select" onchange="switchActiveCustomer(this.value)" aria-label="Simulate Customer Phone">
+        <!-- Populated dynamically -->
+      </select>
+      <button type="button" class="topbar-btn gold-solid" onclick="openQrStandModal()">QR Stand Preview</button>
+      <button type="button" class="topbar-btn" onclick="openResetConfirmModal()">Reset Demo</button>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="workspace">
+    <!-- LEFT COLUMN: CUSTOMER MOBILE VIEW -->
+    <section class="phone-column">
+      <div class="col-tag">Customer QR Phone View</div>
+      <div class="phone-shell">
+        <div class="phone-scroll" id="phoneScroll">
+          <!-- TAB 1: HOME -->
+          <div id="phoneTabHome">
+            <div class="hero">
+              <div class="shop-row">
+                <div class="shop-logo">TAMRAT</div>
+                <div class="shop-info">
+                  <strong>TAMRAT STORE™</strong>
+                  <span>ALWAR CLOTHING • VIP ✓</span>
+                </div>
+              </div>
+              <div class="stamp-count" id="heroStampCount">0 of 5 Stamps</div>
+              <div class="progress-track">
+                <div class="progress-fill" id="heroProgressFill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="phone-body">
+              <div class="card">
+                <div class="treat-row">
+                  <div class="treat-thumb" id="homeTreatThumb"></div>
+                  <div class="treat-text">
+                    <small>YOUR NEXT REWARD</small>
+                    <strong id="homeRewardText">Flat ₹500 Off on Next Bill</strong>
+                    <span id="homeRemainingText">Collect 5 more stamps</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-label">DIGITAL STAMP CARD</div>
+                <div class="stamps-row" id="homeStampsRow"></div>
+                <div class="status-text" id="homeStatusText">Tap below to register &amp; collect your first stamp!</div>
+                <button type="button" class="btn-primary" id="homeMainBtn" onclick="handlePhonePrimaryAction()"></button>
+              </div>
+
+              <div class="card">
+                <div class="card-label">RATE &amp; FOLLOW TAMRAT STORE™</div>
+                <div class="action-list">
+                  <a class="action-link" href="https://maps.app.goo.gl/BVgF81cS2j2Te4cL8" target="_blank" rel="noopener noreferrer">
+                    <span class="action-left">
+                      <span class="action-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="#E5A910" stroke="#E5A910" stroke-width="1.5">
+                          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                        </svg>
+                      </span>
+                      <span>Rate Store on Google Maps</span>
+                    </span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9A968E" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </a>
+
+                  <a class="action-link" href="https://www.instagram.com/tamrat.store/" target="_blank" rel="noopener noreferrer">
+                    <span class="action-left">
+                      <span class="action-icon">
+                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#171614" stroke-width="1.9">
+                          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                      </span>
+                      <span>Follow @tamrat.store</span>
+                    </span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9A968E" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div style="text-align:center; font-size:10.5px; color:#8A867E; padding:4px 0 8px;">
+                Powered by <strong style="color:#141311;">BrandBoard By Swastik</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: EXPLORE (HIGH-RES LOOKBOOK) -->
+          <div id="phoneTabExplore" style="display:none;">
+            <div class="hero" style="padding-bottom:20px;">
+              <div class="shop-row" style="margin-bottom:0;">
+                <div class="shop-logo">TAMRAT</div>
+                <div class="shop-info">
+                  <strong>TAMRAT LOOKBOOK</strong>
+                  <span>HIGH-RES STORE CATALOG • ALWAR</span>
+                </div>
+              </div>
+            </div>
+            <div class="phone-body">
+              <div class="cat-pills" id="exploreCatPills"></div>
+              <div class="lookbook-grid" id="exploreLookbookGrid"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: REWARD -->
+          <div id="phoneTabReward" style="display:none;">
+            <div class="hero" style="padding-bottom:20px;">
+              <div class="shop-row" style="margin-bottom:0;">
+                <div class="shop-logo">TAMRAT</div>
+                <div class="shop-info">
+                  <strong>MY REWARDS</strong>
+                  <span>SCRATCH &amp; REDEEM AT COUNTER</span>
+                </div>
+              </div>
+            </div>
+            <div class="phone-body" id="phoneRewardContent"></div>
+          </div>
+
+          <!-- TAB 4: PROFILE (TAMRAT VIP PASS) -->
+          <div id="phoneTabProfile" style="display:none;">
+            <div class="hero" style="padding-bottom:20px;">
+              <div class="shop-row" style="margin-bottom:0;">
+                <div class="shop-logo">TAMRAT</div>
+                <div class="shop-info">
+                  <strong>TAMRAT VIP PASS</strong>
+                  <span>MEMBER DATA &amp; STAMP HISTORY</span>
+                </div>
+              </div>
+            </div>
+            <div class="phone-body" id="phoneProfileContent"></div>
+          </div>
+        </div>
+
+        <!-- FLOATING BOTTOM NAVIGATION -->
+        <div class="phone-bottom-nav-wrap">
+          <nav class="phone-bottom-nav">
+            <button type="button" class="nav-btn active" id="pNavHome" onclick="setPhoneTab('home')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+              <span>Home</span>
+            </button>
+            <button type="button" class="nav-btn" id="pNavExplore" onclick="setPhoneTab('explore')">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span>Explore</span>
+            </button>
+            <div class="nav-center-slot">
+              <button type="button" class="nav-scan-btn" onclick="handlePhonePrimaryAction()" aria-label="Request Stamp">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F6E2B3" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="3" height="3" rx="0.5"/><rect x="13" y="8" width="3" height="3" rx="0.5"/><rect x="8" y="13" width="3" height="3" rx="0.5"/><path d="M13 13h3v3"/></svg>
+              </button>
+            </div>
+            <button type="button" class="nav-btn" id="pNavReward" onclick="setPhoneTab('reward')">
+              <span class="nav-dot" id="rewardNavDot"></span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+              <span>Reward</span>
+            </button>
+            <button type="button" class="nav-btn" id="pNavProfile" onclick="setPhoneTab('profile')">
+              <span class="nav-dot" id="profileNavDot"></span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Profile</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: SHOP OWNER ADMIN DASHBOARD -->
+    <section class="owner-panel">
+      <div class="owner-header">
+        <div>
+          <h2>TAMRAT STORE™ — Owner Dashboard</h2>
+          <p>Approve counter stamps, assign individual customer rewards &amp; manage high-res lookbook</p>
+        </div>
+        <button type="button" class="topbar-btn gold-solid" onclick="exportCustomersCsv()">Export Customers CSV</button>
+      </div>
+
+      <!-- OWNER KPI STATS -->
+      <div class="owner-stats">
+        <div class="owner-stat-card highlight">
+          <small>Pending Requests</small>
+          <strong id="statPending">0</strong>
+        </div>
+        <div class="owner-stat-card">
+          <small>Total Customers</small>
+          <strong id="statCustomers">0</strong>
+        </div>
+        <div class="owner-stat-card">
+          <small>Stamps Issued</small>
+          <strong id="statStamps">0</strong>
+        </div>
+        <div class="owner-stat-card">
+          <small>Rewards Claimed</small>
+          <strong id="statClaimed">0</strong>
+        </div>
+      </div>
+
+      <!-- OWNER NAVIGATION TABS -->
+      <div class="owner-tabs">
+        <button type="button" class="owner-tab active" id="oTabRequests" onclick="setOwnerTab('requests')">
+          Live Requests <span class="tab-badge" id="requestsTabBadge" style="display:none;">0</span>
+        </button>
+        <button type="button" class="owner-tab" id="oTabCustomers" onclick="setOwnerTab('customers')">
+          Customers &amp; Custom Rewards
+        </button>
+        <button type="button" class="owner-tab" id="oTabCatalog" onclick="setOwnerTab('catalog')">
+          Store Catalog &amp; Settings
+        </button>
+      </div>
+
+      <!-- OWNER TAB 1: LIVE REQUESTS -->
+      <div class="owner-content" id="ownerSectionRequests">
+        <div class="section-heading"><span>Pending Counter Stamp Approvals</span></div>
+        <div id="ownerPendingList"></div>
+
+        <div class="section-heading" style="margin-top:20px;"><span>Pending Reward Redemptions</span></div>
+        <div id="ownerRedeemList"></div>
+
+        <div class="section-heading" style="margin-top:20px;"><span>Recent Approved Log</span></div>
+        <div id="ownerApprovedLog"></div>
+      </div>
+
+      <!-- OWNER TAB 2: CUSTOMERS & CUSTOM REWARDS -->
+      <div class="owner-content" id="ownerSectionCustomers" style="display:none;">
+        <input
+          type="text"
+          id="ownerSearchInput"
+          class="search-bar"
+          placeholder="Search customer by Name, 10-digit Mobile Number, or Member ID (#TMR)..."
+          oninput="renderOwnerCustomers()"
+        />
+        <div id="ownerCustomersList"></div>
+      </div>
+
+      <!-- OWNER TAB 3: STORE CATALOG & SETTINGS -->
+      <div class="owner-content" id="ownerSectionCatalog" style="display:none;">
+        <div class="settings-grid">
+          <!-- DEFAULT STORE REWARD SETTINGS -->
+          <div class="panel-box">
+            <h4>Default Store Reward &amp; Treat Banner</h4>
+            <form onsubmit="saveStoreDefaults(event)">
+              <div class="form-group">
+                <label for="defaultRewardInput">Default Reward (for new customers)</label>
+                <input type="text" id="defaultRewardInput" required />
+              </div>
+              <div class="form-group">
+                <label for="defaultTargetInput">Stamps Required (3 to 10)</label>
+                <input type="number" id="defaultTargetInput" min="3" max="10" required />
+              </div>
+              <div class="form-group">
+                <label>Treat Thumbnail Photo</label>
+                <div class="upload-preview-row">
+                  <div class="upload-thumb" id="treatPhotoPreview">No Photo</div>
+                  <div style="flex:1;">
+                    <label class="file-drop-label" for="treatPhotoFile">
+                      Upload Treat Photo
+                      <input type="file" id="treatPhotoFile" accept="image/*" style="display:none;" onchange="handleTreatImageUpload(event)" />
+                    </label>
+                    <input type="url" id="defaultTreatUrlInput" placeholder="Or paste high-res image URL..." style="margin-top:8px;" oninput="handleTreatUrlInput(this.value)" />
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">Save Store Defaults ✓</button>
+            </form>
+          </div>
+
+          <!-- ADD HIGH-RES PRODUCT FORM -->
+          <div class="panel-box">
+            <h4>Add High-Res Clothing Product</h4>
+            <form onsubmit="addCatalogProduct(event)">
+              <div class="form-group">
+                <label for="newProdName">Product Name</label>
+                <input type="text" id="newProdName" placeholder="e.g., Heavyweight Boxy Hoodie" required />
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="form-group">
+                  <label for="newProdCat">Category</label>
+                  <select id="newProdCat">
+                    <option value="Oversized Tees">Oversized Tees</option>
+                    <option value="Hoodies">Hoodies</option>
+                    <option value="Cargos &amp; Denim">Cargos &amp; Denim</option>
+                    <option value="Shirts &amp; Jackets">Shirts &amp; Jackets</option>
+                    <option value="Accessories">Accessories</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="newProdPrice">Price (₹)</label>
+                  <input type="number" id="newProdPrice" min="99" placeholder="1499" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="newProdDesc">Short Fabric / Fit Tagline</label>
+                <input type="text" id="newProdDesc" placeholder="e.g., 320 GSM Cotton • Drop Shoulder" required />
+              </div>
+              <div class="form-group">
+                <label>High-Resolution Product Photo</label>
+                <div class="upload-preview-row">
+                  <div class="upload-thumb" id="addProdPreview">Preview</div>
+                  <div style="flex:1;">
+                    <label class="file-drop-label" for="addProdFile">
+                      Upload HD Photo
+                      <input type="file" id="addProdFile" accept="image/*" style="display:none;" onchange="handleAddProductImageFile(event)" />
+                    </label>
+                    <div id="addProdResBadge"></div>
+                    <input type="url" id="newProdUrl" placeholder="Or paste high-res image URL..." style="margin-top:7px;" oninput="handleAddProductImageUrl(this.value)" />
+                  </div>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary">+ Add to TAMRAT Lookbook</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <span>Live Lookbook Products (<span id="catalogCountLabel">0</span>)</span>
+        </div>
+        <div class="owner-catalog-grid" id="ownerCatalogGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: NEW CUSTOMER REGISTRATION / EDIT PROFILE -->
+  <div class="modal" id="regModal">
+    <div class="modal-box">
+      <h3 id="regTitle">Join TAMRAT VIP Card</h3>
+      <p id="regDesc">Enter your Full Name &amp; 10-digit Mobile Number to send your Stamp Request to the counter.</p>
+      <form onsubmit="submitRegistration(event)">
+        <!-- PROFILE PHOTO UPLOADER (SHOWN IN EDIT PROFILE MODE) -->
+        <div class="profile-photo-uploader" id="profilePhotoSection" style="display:none;">
+          <div class="profile-avatar-preview" id="profileAvatarPreview">H</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <label class="file-drop-label" for="profilePhotoInput" style="padding:8px 13px; font-size:12px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span id="profilePhotoBtnLabel">Add / Change Photo</span>
+              <input type="file" id="profilePhotoInput" accept="image/*" style="display:none;" onchange="handleProfilePhotoUpload(event)" />
+            </label>
+            <button type="button" class="btn-small danger" id="removeProfilePhotoBtn" style="display:none;" onclick="removePendingProfilePhoto()">Remove Photo</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <div class="locked-input-wrap">
+            <input type="text" id="regName" placeholder="e.g., Devansh Yadav" required />
+            <span class="lock-icon-right" id="regNameLock" title="Locked">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="regPhone">10-Digit Mobile Number</label>
+          <div class="locked-input-wrap">
+            <input type="tel" id="regPhone" placeholder="e.g., 9876543210" required pattern="[0-9]{10}" maxlength="10" />
+            <span class="lock-icon-right" id="regPhoneLock" title="Locked">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="lock-notice" id="regLockNotice">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span id="regLockNoticeText">Locked — Name &amp; mobile number cannot be changed once registered. Contact store counter for help.</span>
+        </div>
+
+        <button type="submit" class="btn-primary" id="regSubmitBtn">Submit &amp; Request Stamp</button>
+        <button type="button" class="btn-ghost" onclick="closeModals()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: GOLD FOIL SCRATCH CARD -->
+  <div class="modal" id="scratchModal">
+    <div class="modal-box">
+      <h3>Gold Scratch Reward</h3>
+      <p id="scratchSubtitle">Rub the gold foil below with your finger or mouse to reveal your exclusive TAMRAT reward!</p>
+      <div class="scratch-stage" id="scratchStage">
+        <div class="scratch-under">
+          <small>CONGRATULATIONS • UNLOCKED</small>
+          <strong id="scratchRewardTitle">Flat ₹500 Off</strong>
+          <span class="voucher-pill" id="scratchVoucherCode">TAMRAT-VIP-000</span>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <button type="button" class="btn-primary gold-cta" id="scratchClaimBtn" style="display:none;" onclick="requestRewardClaim()">Claim at Counter ✓</button>
+        <button type="button" class="btn-small" id="scratchQuickRevealBtn" onclick="revealScratchImmediately()">Tap to Reveal Instantly</button>
+        <button type="button" class="btn-ghost" onclick="closeModals()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: OWNER EDIT INDIVIDUAL CUSTOMER REWARD -->
+  <div class="modal" id="rewardModal">
+    <div class="modal-box">
+      <h3>Custom Customer Reward</h3>
+      <p id="rewardModalSub">Set a manual reward for this customer.</p>
+      <form onsubmit="saveCustomReward(event)">
+        <input type="hidden" id="rewardCustPhone" />
+        <div class="form-group">
+          <label for="customRewardText">Reward Title</label>
+          <input type="text" id="customRewardText" placeholder="e.g., Free Oversized Tee or Flat ₹700 Off" required />
+        </div>
+        <div class="form-group">
+          <label for="customRewardTarget">Total Stamps Needed (3–10)</label>
+          <input type="number" id="customRewardTarget" min="3" max="10" required />
+        </div>
+        <div class="form-group" style="display:flex; align-items:center; gap:9px; padding:8px 10px; background:#FAF9F6; border-radius:11px; border:1px solid var(--border);">
+          <input type="checkbox" id="customSecretCheck" style="width:18px; height:18px;" />
+          <label for="customSecretCheck" style="margin:0; cursor:pointer;">Keep reward hidden as "Mystery Prize" until Scratch Card</label>
+        </div>
+        <button type="submit" class="btn-primary">Save Customer Reward ✓</button>
+        <button type="button" class="btn-ghost" onclick="closeModals()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: OWNER EDIT CATALOG PRODUCT & PHOTO -->
+  <div class="modal" id="editProdModal">
+    <div class="modal-box">
+      <h3>Edit Product &amp; High-Res Photo</h3>
+      <p>Update pricing, title, or upload a new high-resolution clothing photo.</p>
+      <form onsubmit="saveEditedProduct(event)">
+        <input type="hidden" id="editProdId" />
+        <div class="form-group">
+          <label for="editProdName">Product Name</label>
+          <input type="text" id="editProdName" required />
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label for="editProdCat">Category</label>
+            <select id="editProdCat">
+              <option value="Oversized Tees">Oversized Tees</option>
+              <option value="Hoodies">Hoodies</option>
+              <option value="Cargos &amp; Denim">Cargos &amp; Denim</option>
+              <option value="Shirts &amp; Jackets">Shirts &amp; Jackets</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editProdPrice">Price (₹)</label>
+            <input type="number" id="editProdPrice" min="99" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editProdDesc">Description</label>
+          <input type="text" id="editProdDesc" required />
+        </div>
+        <div class="form-group">
+          <label>Product Photo</label>
+          <div class="upload-preview-row">
+            <div class="upload-thumb" id="editProdPreview">Preview</div>
+            <div style="flex:1;">
+              <label class="file-drop-label" for="editProdFile">
+                Change HD Photo
+                <input type="file" id="editProdFile" accept="image/*" style="display:none;" onchange="handleEditProductImageFile(event)" />
+              </label>
+              <div id="editProdResBadge"></div>
+              <input type="url" id="editProdUrl" placeholder="Or paste image URL..." style="margin-top:7px;" oninput="handleEditProductImageUrl(this.value)" />
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Save Product Changes ✓</button>
+        <button type="button" class="btn-ghost" onclick="closeModals()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: FULL-SCREEN HIGH-RES IMAGE LIGHTBOX -->
+  <div class="modal" id="lightboxModal" onclick="if(event.target === this) closeModals()">
+    <div class="lightbox-box">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="Product high-res view" />
+      <div class="lightbox-footer">
+        <div>
+          <div id="lightboxCat" style="font-size:10px; font-weight:800; letter-spacing:0.1em; color:var(--gold); text-transform:uppercase;"></div>
+          <div id="lightboxName" style="font-size:16px; font-weight:800; margin-top:2px;"></div>
+          <div id="lightboxDesc" style="font-size:12px; color:#C6C2B8; margin-top:2px;"></div>
+        </div>
+        <div style="text-align:right; flex-shrink:0;">
+          <div id="lightboxPrice" style="font-size:18px; font-weight:800; color:var(--gold);"></div>
+          <button type="button" class="btn-small" style="margin-top:6px;" onclick="closeModals()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: PRINTABLE QR STANDEE PREVIEW -->
+  <div class="modal" id="qrStandModal" onclick="if(event.target === this) closeModals()">
+    <div class="modal-box">
+      <div class="standee-card">
+        <div style="font-size:10px; font-weight:800; letter-spacing:0.15em; color:var(--gold); text-transform:uppercase;">ALWAR'S STREETWEAR LOYALTY CLUB</div>
+        <div style="font-size:22px; font-weight:800; margin-top:5px;">TAMRAT STORE™</div>
+        <div style="font-size:12px; color:#D1CCC0; margin-top:4px;">Scan at Billing Counter • Collect 5 Stamps • Unlock Exclusive Rewards</div>
+        <div class="qr-white-box">
+          <!-- Crisp inline SVG QR representation -->
+          <svg viewBox="0 0 100 100" width="140" height="140" aria-label="TAMRAT Store QR Code">
+            <rect width="100" height="100" fill="#FFFFFF"/>
+            <rect x="6" y="6" width="24" height="24" fill="#11100E" rx="3"/>
+            <rect x="10" y="10" width="16" height="16" fill="#FFFFFF" rx="1"/>
+            <rect x="14" y="14" width="8" height="8" fill="#11100E"/>
+            <rect x="70" y="6" width="24" height="24" fill="#11100E" rx="3"/>
+            <rect x="74" y="10" width="16" height="16" fill="#FFFFFF" rx="1"/>
+            <rect x="78" y="14" width="8" height="8" fill="#11100E"/>
+            <rect x="6" y="70" width="24" height="24" fill="#11100E" rx="3"/>
+            <rect x="10" y="74" width="16" height="16" fill="#FFFFFF" rx="1"/>
+            <rect x="14" y="78" width="8" height="8" fill="#11100E"/>
+            <rect x="38" y="8" width="6" height="6" fill="#11100E"/>
+            <rect x="50" y="8" width="12" height="6" fill="#11100E"/>
+            <rect x="38" y="20" width="12" height="6" fill="#11100E"/>
+            <rect x="56" y="20" width="6" height="12" fill="#11100E"/>
+            <rect x="8" y="38" width="12" height="6" fill="#11100E"/>
+            <rect x="26" y="38" width="6" height="18" fill="#11100E"/>
+            <rect x="38" y="38" width="24" height="24" fill="#C69E4B" rx="4"/>
+            <text x="50" y="53" text-anchor="middle" fill="#11100E" font-size="8" font-weight="900" font-family="sans-serif">TMR</text>
+            <rect x="68" y="38" width="12" height="6" fill="#11100E"/>
+            <rect x="86" y="38" width="8" height="16" fill="#11100E"/>
+            <rect x="8" y="50" width="12" height="12" fill="#11100E"/>
+            <rect x="68" y="50" width="12" height="12" fill="#11100E"/>
+            <rect x="38" y="68" width="12" height="6" fill="#11100E"/>
+            <rect x="56" y="68" width="18" height="6" fill="#11100E"/>
+            <rect x="80" y="68" width="14" height="10" fill="#11100E"/>
+            <rect x="38" y="80" width="20" height="14" fill="#11100E"/>
+            <rect x="64" y="82" width="10" height="12" fill="#11100E"/>
+            <rect x="80" y="84" width="14" height="10" fill="#11100E"/>
+          </svg>
+        </div>
+        <div style="font-size:11px; color:var(--gold); font-weight:700;">@tamrat.store • Alwar, Rajasthan</div>
+        <div style="font-size:10px; color:#8F8A7F; margin-top:4px;">3D Acrylic Stand by BrandBoard By Swastik</div>
+      </div>
+      <button type="button" class="btn-primary" onclick="window.print()">Print Counter Standee</button>
+      <button type="button" class="btn-ghost" onclick="closeModals()">Close</button>
+    </div>
+  </div>
+
+  <!-- MODAL 7: RESET DEMO CONFIRMATION (NO NATIVE CONFIRM) -->
+  <div class="modal" id="resetConfirmModal" onclick="if(event.target === this) closeModals()">
+    <div class="modal-box">
+      <h3>Reset Demo Data?</h3>
+      <p>This will restore all sample TAMRAT customers, stamp history, and high-res catalog items to their original demo state.</p>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-small" style="flex:1; padding:12px;" onclick="closeModals()">Cancel</button>
+        <button type="button" class="btn-primary" style="flex:1;" onclick="confirmResetDemo()">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "tamrat_store_highres_v4";
+    const FALLBACK_IMG = "https://placehold.co/800x1000/191816/DFC27B?text=TAMRAT+STORE";
+
+    const CHECK_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+    const STAMP_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/></svg>`;
+    const GIFT_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`;
+    const CLOCK_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+
+    function getDefaultState() {
+      return {
+        activePhone: "8955237337",
+        defaultReward: "Flat ₹500 Off on Next Bill",
+        defaultTarget: 5,
+        defaultTreatImage: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=1200&q=90&auto=format&fit=crop",
+        stampsIssued: 13,
+        rewardsClaimed: 2,
+        customers: [
+          {
+            id: "#TMR-434",
+            voucher: "TAMRAT-VIP-434",
+            name: "Himanshu",
+            phone: "8955237337",
+            photo: "",
+            stamps: 2,
+            target: 5,
+            lifetimeStamps: 2,
+            rewardsWon: 0,
+            reward: "Flat ₹500 Off on Next Bill",
+            isCustomReward: false,
+            secretReward: false,
+            scratched: false,
+            history: [
+              { text: "Stamp #2 Approved at Counter ✓", time: "Today, 05:09 PM" },
+              { text: "Stamp #1 Approved at Counter ✓", time: "Today, 05:09 PM" }
+            ],
+            redeemedHistory: []
+          },
+          {
+            id: "#TMR-482",
+            voucher: "TAMRAT-VIP-482",
+            name: "Kabir Meena",
+            phone: "9876543210",
+            photo: "",
+            stamps: 4,
+            target: 5,
+            lifetimeStamps: 9,
+            rewardsWon: 1,
+            reward: "Free Heavyweight Acid Wash Tee",
+            isCustomReward: true,
+            secretReward: false,
+            scratched: false,
+            history: [
+              { text: "Stamp #4 Approved at Counter ✓", time: "Yesterday, 6:15 PM" },
+              { text: "Stamp #3 Approved at Counter ✓", time: "22 Dec 2026" }
+            ],
+            redeemedHistory: [
+              { reward: "Flat ₹500 Off on Next Bill", time: "12 Dec 2026" }
+            ]
+          },
+          {
+            id: "#TMR-719",
+            voucher: "TAMRAT-VIP-719",
+            name: "Riya Jain",
+            phone: "9811229900",
+            photo: "",
+            stamps: 5,
+            target: 5,
+            lifetimeStamps: 10,
+            rewardsWon: 1,
+            reward: "Flat ₹500 Off + Free Street Cap",
+            isCustomReward: true,
+            secretReward: true,
+            scratched: false,
+            history: [
+              { text: "Stamp #5 Approved — Card Complete! ✓", time: "Today, 12:10 PM" },
+              { text: "Stamp #4 Approved at Counter ✓", time: "25 Dec 2026" }
+            ],
+            redeemedHistory: [
+              { reward: "Flat 20% Off Streetwear Drop", time: "08 Dec 2026" }
+            ]
+          }
+        ],
+        pendingRequests: [
+          {
+            id: "req-demo-1",
+            phone: "9876543210",
+            isNew: false,
+            time: "2 mins ago"
+          }
+        ],
+        redeemRequests: [],
+        approvedLog: [
+          {
+            name: "Himanshu",
+            phone: "8955237337",
+            progress: "Stamp 2 of 5 Approved",
+            time: "Today, 05:09 PM"
+          },
+          {
+            name: "Riya Jain",
+            phone: "9811229900",
+            progress: "Stamp 5 of 5 — Reward Unlocked",
+            time: "Today, 12:10 PM"
+          }
+        ],
+        catalog: [
+          {
+            id: "prod-1",
+            name: "Acid Wash Oversized Tee",
+            category: "Oversized Tees",
+            price: 999,
+            desc: "260 GSM Heavy Cotton • Charcoal Drop Fit",
+            image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=1200&q=90&auto=format&fit=crop"
+          },
+          {
+            id: "prod-2",
+            name: "TAMRAT Zip-Up Street Hoodie",
+            category: "Hoodies",
+            price: 2199,
+            desc: "380 GSM French Terry • Ash Grey Boxy Cut",
+            image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=1200&q=90&auto=format&fit=crop"
+          },
+          {
+            id: "prod-3",
+            name: "Relaxed Parachute Cargo",
+            category: "Cargos & Denim",
+            price: 1899,
+            desc: "Multi-Pocket Utility • Matte Olive",
+            image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=1200&q=90&auto=format&fit=crop"
+          },
+          {
+            id: "prod-4",
+            name: "Vintage Washed Varsity Jacket",
+            category: "Shirts & Jackets",
+            price: 2499,
+            desc: "Structured Street Layer • Limited Drop",
+            image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=1200&q=90&auto=format&fit=crop"
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.customers) || !Array.isArray(parsed.catalog)) {
+          return getDefaultState();
+        }
+        return parsed;
+      } catch (err) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast("Storage limit reached — try a smaller photo file");
+      }
+    }
+
+    let state = loadState();
+    let activePhoneTab = "home";
+    let activeOwnerTab = "requests";
+    let activeExploreCategory = "All";
+    let regMode = "new";
+
+    // Temporary image buffers for Add / Edit / Treat / Profile uploaders
+    let pendingAddImage = "";
+    let pendingEditImage = "";
+    let pendingTreatImage = state.defaultTreatImage || "";
+    let pendingProfilePhoto = "";
+
+    // Scratch card interaction state
+    let scratchCtx = null;
+    let isScratching = false;
+    let scratchRevealed = false;
+    let scratchPointsCount = 0;
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "T").trim().split(/\s+/);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return String(name || "T").trim().slice(0, 2).toUpperCase();
+    }
+
+    function nowTime() {
+      try {
+        return "Today, " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      } catch (e) {
+        return "Just now";
+      }
+    }
+
+    function getCustomer(phone) {
+      return state.customers.find(c => c.phone === phone) || null;
+    }
+
+    function getPending(phone) {
+      return state.pendingRequests.find(r => r.phone === phone) || null;
+    }
+
+    function getRedeemPending(phone) {
+      return state.redeemRequests.find(r => r.phone === phone) || null;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function closeModals() {
+      document.querySelectorAll(".modal").forEach(m => m.classList.remove("open"));
+    }
+
+    /* ---------------- TOP SWITCHER ---------------- */
+    function renderTopSwitcher() {
+      const sel = document.getElementById("customerSwitcher");
+      const options = [
+        `<option value="__new__" ${!state.activePhone ? "selected" : ""}>New Customer (Fresh QR Scan)</option>`
+      ];
+      state.customers.forEach(c => {
+        options.push(
+          `<option value="${escapeAttr(c.phone)}" ${state.activePhone === c.phone ? "selected" : ""}>` +
+          `${escapeHtml(c.name)} (${c.stamps}/${c.target} Stamps)</option>`
+        );
+      });
+      sel.innerHTML = options.join("");
+    }
+
+    function switchActiveCustomer(val) {
+      state.activePhone = val === "__new__" ? "" : val;
+      saveState();
+      renderAll();
+    }
+
+    /* ---------------- PHONE TABS ---------------- */
+    function setPhoneTab(tab) {
+      activePhoneTab = tab;
+      document.getElementById("phoneTabHome").style.display = tab === "home" ? "block" : "none";
+      document.getElementById("phoneTabExplore").style.display = tab === "explore" ? "block" : "none";
+      document.getElementById("phoneTabReward").style.display = tab === "reward" ? "block" : "none";
+      document.getElementById("phoneTabProfile").style.display = tab === "profile" ? "block" : "none";
+
+      document.getElementById("pNavHome").classList.toggle("active", tab === "home");
+      document.getElementById("pNavExplore").classList.toggle("active", tab === "explore");
+      document.getElementById("pNavReward").classList.toggle("active", tab === "reward");
+      document.getElementById("pNavProfile").classList.toggle("active", tab === "profile");
+
+      document.getElementById("phoneScroll").scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderPhoneHome() {
+      const cust = state.activePhone ? getCustomer(state.activePhone) : null;
+      const target = cust ? cust.target : state.defaultTarget;
+      const stamps = cust ? cust.stamps : 0;
+      const remaining = Math.max(0, target - stamps);
+      const pending = cust ? getPending(cust.phone) : null;
+      const redeemPend = cust ? getRedeemPending(cust.phone) : null;
+
+      document.getElementById("heroStampCount").textContent = `${stamps} of ${target} Stamps`;
+      document.getElementById("heroProgressFill").style.width = `${Math.min(100, (stamps / target) * 100)}%`;
+
+      const treatThumb = document.getElementById("homeTreatThumb");
+      const treatSrc = state.defaultTreatImage || FALLBACK_IMG;
+      treatThumb.innerHTML = `<img src="${escapeAttr(treatSrc)}" alt="Store Reward" onerror="this.src='${FALLBACK_IMG}'" />`;
+
+      const isHiddenMystery = cust && cust.secretReward && !cust.scratched;
+      document.getElementById("homeRewardText").textContent = isHiddenMystery
+        ? "Mystery VIP Reward (Scratch to Reveal)"
+        : (cust ? cust.reward : state.defaultReward);
+      document.getElementById("homeRemainingText").textContent = remaining === 0
+        ? "Card complete! Unlock your reward below."
+        : `Collect ${remaining} more stamp${remaining === 1 ? "" : "s"}`;
+
+      const row = document.getElementById("homeStampsRow");
+      row.className = "stamps-row" + (target > 5 ? " multi-row" : "");
+      let circles = "";
+      for (let i = 1; i <= target; i++) {
+        const filled = i <= stamps;
+        circles += `<div class="stamp-circle ${filled ? "filled" : ""}">${filled ? CHECK_SVG : i}</div>`;
+      }
+      row.innerHTML = circles;
+
+      const status = document.getElementById("homeStatusText");
+      const btn = document.getElementById("homeMainBtn");
+      btn.className = "btn-primary";
+
+      if (!cust) {
+        status.innerHTML = `New here? Tap below to enter your Name &amp; Number and request your <strong>1st stamp</strong>!`;
+        btn.innerHTML = `${STAMP_ICON}<span>Request Stamp</span>`;
+      } else if (redeemPend) {
+        status.innerHTML = `Counter notified! Show voucher <strong>${escapeHtml(cust.voucher)}</strong> to claim your reward.`;
+        btn.classList.add("pending-state");
+        btn.innerHTML = `${CLOCK_ICON}<span>Waiting for Counter Claim...</span>`;
+      } else if (stamps >= target) {
+        if (!cust.scratched) {
+          status.innerHTML = `All <strong>${target} stamps</strong> complete! Scratch your Gold Card to reveal your prize.`;
+          btn.classList.add("gold-cta");
+          btn.innerHTML = `${GIFT_ICON}<span>Scratch &amp; Reveal Reward</span>`;
+        } else {
+          status.innerHTML = `Unlocked: <strong>${escapeHtml(cust.reward)}</strong> (${escapeHtml(cust.voucher)})`;
+          btn.classList.add("gold-cta");
+          btn.innerHTML = `${GIFT_ICON}<span>Claim at Counter</span>`;
+        }
+      } else if (pending) {
+        status.innerHTML = `Stamp request sent for <strong>${escapeHtml(cust.name)}</strong>. Ask counter to approve!`;
+        btn.classList.add("pending-state");
+        btn.innerHTML = `${CLOCK_ICON}<span>Pending Counter Approval...</span>`;
+      } else {
+        status.innerHTML = `You're <strong>${remaining} stamp${remaining === 1 ? "" : "s"}</strong> away from your treat!`;
+        btn.innerHTML = `${STAMP_ICON}<span>Request Stamp</span>`;
+      }
+
+      document.getElementById("rewardNavDot").classList.toggle("show", Boolean(cust && stamps >= target));
+      document.getElementById("profileNavDot").classList.toggle("show", Boolean(cust));
+    }
+
+    function renderPhoneExplore() {
+      const cats = ["All", ...Array.from(new Set(state.catalog.map(p => p.category)))];
+      if (!cats.includes(activeExploreCategory)) activeExploreCategory = "All";
+
+      document.getElementById("exploreCatPills").innerHTML = cats.map(cat => `
+        <button type="button" class="cat-pill ${cat === activeExploreCategory ? "active" : ""}" onclick="setExploreCategory('${escapeAttr(cat)}')">
+          ${escapeHtml(cat)}
+        </button>
+      `).join("");
+
+      const items = activeExploreCategory === "All"
+        ? state.catalog
+        : state.catalog.filter(p => p.category === activeExploreCategory);
+
+      const grid = document.getElementById("exploreLookbookGrid");
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">No clothing items in this category yet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(p => `
+        <article class="lookbook-card">
+          <div class="lookbook-img-wrap" onclick="openLightbox('${escapeAttr(p.id)}')">
+            <img src="${escapeAttr(p.image || FALLBACK_IMG)}" alt="${escapeAttr(p.name)}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
+            <span class="hd-badge">HD</span>
+            <span class="zoom-hint" title="View Full Screen">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            </span>
+          </div>
+          <div class="lookbook-info">
+            <span class="lookbook-cat">${escapeHtml(p.category)}</span>
+            <div class="lookbook-name">${escapeHtml(p.name)}</div>
+            <div class="lookbook-desc">${escapeHtml(p.desc)}</div>
+            <div class="lookbook-price">₹${Number(p.price || 0).toLocaleString("en-IN")}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setExploreCategory(cat) {
+      activeExploreCategory = cat;
+      renderPhoneExplore();
+    }
+
+    function renderPhoneReward() {
+      const box = document.getElementById("phoneRewardContent");
+      const cust = state.activePhone ? getCustomer(state.activePhone) : null;
+
+      if (!cust) {
+        box.innerHTML = `
+          <div class="card" style="text-align:center; padding:24px 18px;">
+            <strong style="display:block; font-size:16px; margin-bottom:6px;">Start Collecting Stamps</strong>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Register with your name &amp; mobile number to unlock your TAMRAT Scratch Card reward.</p>
+            <button type="button" class="btn-primary" onclick="openRegModal('new')">Join VIP Card &amp; Request Stamp</button>
+          </div>`;
+        return;
+      }
+
+      const remaining = Math.max(0, cust.target - cust.stamps);
+      const redeemPend = getRedeemPending(cust.phone);
+      const isHiddenMystery = cust.secretReward && !cust.scratched;
+
+      let mainCardHtml = "";
+      if (cust.stamps >= cust.target) {
+        if (!cust.scratched) {
+          mainCardHtml = `
+            <div class="card" style="text-align:center; border-color:var(--gold-mid); background:#FFFDF7;">
+              <div class="card-label" style="color:var(--gold-dark);">GOLD SCRATCH CARD READY</div>
+              <strong style="display:block; font-size:18px; margin-bottom:6px;">All ${cust.target} Stamps Collected!</strong>
+              <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Tap below to scratch the gold foil and reveal your reward.</p>
+              <button type="button" class="btn-primary gold-cta" onclick="openScratchModal()">${GIFT_ICON}<span>Scratch &amp; Reveal Now</span></button>
+            </div>`;
+        } else {
+          mainCardHtml = `
+            <div class="card" style="text-align:center; border-color:var(--gold-mid); background:#FFFDF7;">
+              <div class="card-label" style="color:var(--gold-dark);">UNLOCKED VOUCHER</div>
+              <strong style="display:block; font-size:18px; margin-bottom:8px;">${escapeHtml(cust.reward)}</strong>
+              <div class="voucher-pill" style="display:inline-block; margin-bottom:15px; background:#141311;">${escapeHtml(cust.voucher)}</div>
+              ${redeemPend
+                ? `<button type="button" class="btn-primary pending-state">${CLOCK_ICON}<span>Sent to Counter — Show Voucher</span></button>`
+                : `<button type="button" class="btn-primary gold-cta" onclick="requestRewardClaim()">${GIFT_ICON}<span>Claim at Counter</span></button>`}
+            </div>`;
+        }
+      } else {
+        mainCardHtml = `
+          <div class="card">
+            <div class="card-label">ACTIVE REWARD PROGRESS</div>
+            <strong style="display:block; font-size:16px; margin-bottom:5px;">
+              ${isHiddenMystery ? "Mystery VIP Reward (Hidden until Scratch)" : escapeHtml(cust.reward)}
+            </strong>
+            <p style="font-size:12.5px; color:var(--muted); margin-bottom:12px;">
+              ${cust.stamps} of ${cust.target} stamps completed — collect <strong>${remaining} more</strong> to unlock your Scratch Card!
+            </p>
+            <div class="progress-track" style="background:#EAE6DD; height:7px;">
+              <div class="progress-fill" style="width:${Math.min(100, (cust.stamps / cust.target) * 100)}%;"></div>
+            </div>
+          </div>`;
+      }
+
+      const past = (cust.redeemedHistory || []).map(r => `
+        <div class="timeline-item">
+          <span class="timeline-dot gold"></span>
+          <div class="timeline-text">
+            <strong>${escapeHtml(r.reward)}</strong>
+            <span>Claimed • ${escapeHtml(r.time)}</span>
+          </div>
+        </div>
+      `).join("");
+
+      box.innerHTML = `
+        ${mainCardHtml}
+        <div class="card">
+          <div class="card-label">PAST CLAIMED REWARDS</div>
+          <div class="timeline">
+            ${past || `<div style="font-size:12px; color:var(--muted);">No rewards claimed yet.</div>`}
+          </div>
+        </div>`;
+    }
+
+    function renderPhoneProfile() {
+      const box = document.getElementById("phoneProfileContent");
+      const cust = state.activePhone ? getCustomer(state.activePhone) : null;
+
+      if (!cust) {
+        box.innerHTML = `
+          <div class="card" style="text-align:center; padding:24px 18px;">
+            <strong style="display:block; font-size:16px; margin-bottom:6px;">No VIP Pass Linked Yet</strong>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:16px;">Register once to save your stamps, unlock rewards, and track your TAMRAT store visits.</p>
+            <button type="button" class="btn-primary" onclick="openRegModal('new')">Create TAMRAT VIP Pass</button>
+          </div>`;
+        return;
+      }
+
+      const timelineItems = (cust.history || []).map(h => `
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-text">
+            <strong>${escapeHtml(h.text)}</strong>
+            <span>${escapeHtml(h.time)}</span>
+          </div>
+        </div>
+      `);
+
+      // Note: "Switch to New Customer Scan" button intentionally removed per user requirement
+      box.innerHTML = `
+        <div class="member-pass">
+          <div class="pass-top">
+            <div class="pass-avatar" onclick="openRegModal('edit')" title="Tap to add or change profile photo">
+              ${cust.photo
+                ? `<img src="${escapeAttr(cust.photo)}" alt="${escapeAttr(cust.name)}" />`
+                : escapeHtml(getInitials(cust.name))}
+            </div>
+            <div class="pass-info">
+              <strong>${escapeHtml(cust.name)}</strong>
+              <span>${escapeHtml(cust.phone)} • ${escapeHtml(cust.id)}</span>
+            </div>
+          </div>
+          <div class="pass-bottom">
+            <span class="tier-badge">TAMRAT VIP MEMBER</span>
+            <button type="button" class="pass-edit-btn" onclick="openRegModal('edit')">Edit Profile</button>
+          </div>
+        </div>
+
+        <div class="stats-3-grid">
+          <div class="stat-mini"><strong>${cust.stamps}/${cust.target}</strong><span>Current Card</span></div>
+          <div class="stat-mini"><strong>${cust.lifetimeStamps}</strong><span>Total Stamps</span></div>
+          <div class="stat-mini"><strong>${cust.rewardsWon}</strong><span>Rewards Won</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-label">MY STAMP HISTORY</div>
+          <div class="timeline">
+            ${timelineItems.length ? timelineItems.join("") : `<div style="font-size:12px; color:var(--muted);">No stamps approved yet.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function handlePhonePrimaryAction() {
+      const cust = state.activePhone ? getCustomer(state.activePhone) : null;
+      if (!cust) {
+        openRegModal("new");
+        return;
+      }
+      if (getRedeemPending(cust.phone)) {
+        showToast("Reward claim already sent to Owner Dashboard!");
+        return;
+      }
+      if (cust.stamps >= cust.target) {
+        if (!cust.scratched) {
+          openScratchModal();
+        } else {
+          requestRewardClaim();
+        }
+        return;
+      }
+      if (getPending(cust.phone)) {
+        showToast("Waiting for owner to approve on Dashboard...");
+        return;
+      }
+
+      state.pendingRequests.unshift({
+        id: "req-" + Date.now(),
+        phone: cust.phone,
+        isNew: false,
+        time: nowTime()
+      });
+      saveState();
+      renderAll();
+      showToast(`Stamp request sent for ${cust.name}! Approve on Owner Dashboard.`);
+    }
+
+    /* ---------------- OWNER DASHBOARD ---------------- */
+    function setOwnerTab(tab) {
+      activeOwnerTab = tab;
+      document.getElementById("ownerSectionRequests").style.display = tab === "requests" ? "block" : "none";
+      document.getElementById("ownerSectionCustomers").style.display = tab === "customers" ? "block" : "none";
+      document.getElementById("ownerSectionCatalog").style.display = tab === "catalog" ? "block" : "none";
+
+      document.getElementById("oTabRequests").classList.toggle("active", tab === "requests");
+      document.getElementById("oTabCustomers").classList.toggle("active", tab === "customers");
+      document.getElementById("oTabCatalog").classList.toggle("active", tab === "catalog");
+    }
+
+    function renderOwnerStats() {
+      const totalPending = state.pendingRequests.length + state.redeemRequests.length;
+      document.getElementById("statPending").textContent = totalPending;
+      document.getElementById("statCustomers").textContent = state.customers.length;
+      document.getElementById("statStamps").textContent = state.stampsIssued;
+      document.getElementById("statClaimed").textContent = state.rewardsClaimed;
+
+      const badge = document.getElementById("requestsTabBadge");
+      badge.textContent = totalPending;
+      badge.style.display = totalPending > 0 ? "inline-block" : "none";
+    }
+
+    function renderCustomerAvatarSmall(c) {
+      if (c && c.photo) {
+        return `<span class="owner-cust-avatar"><img src="${escapeAttr(c.photo)}" alt="${escapeAttr(c.name)}" /></span>`;
+      }
+      return `<span class="owner-cust-avatar">${escapeHtml(getInitials(c ? c.name : "T"))}</span>`;
+    }
+
+    function renderOwnerRequests() {
+      const pList = document.getElementById("ownerPendingList");
+      if (state.pendingRequests.length === 0) {
+        pList.innerHTML = `<div class="empty-box">No pending stamp requests. Tap <strong>Request Stamp</strong> on the Customer QR View to test!</div>`;
+      } else {
+        pList.innerHTML = state.pendingRequests.map(req => {
+          const c = getCustomer(req.phone);
+          if (!c) return "";
+          return `
+            <div class="req-card ${req.isNew ? "new-cust" : ""}">
+              <div style="display:flex; align-items:center; gap:11px;">
+                ${renderCustomerAvatarSmall(c)}
+                <div>
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="req-name">${escapeHtml(c.name)}</span>
+                    <span class="req-badge ${req.isNew ? "new" : "returning"}">
+                      ${req.isNew ? "New Customer" : `${c.stamps}/${c.target} Stamps`}
+                    </span>
+                  </div>
+                  <div class="req-meta">Mobile: ${escapeHtml(c.phone)} • Requested ${escapeHtml(req.time)}</div>
+                </div>
+              </div>
+              <div class="req-actions">
+                <button type="button" class="btn-approve" onclick="approveStampRequest('${escapeAttr(req.id)}')">Approve Stamp ✓</button>
+                <button type="button" class="btn-decline" onclick="rejectStampRequest('${escapeAttr(req.id)}')">Reject</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      const rList = document.getElementById("ownerRedeemList");
+      if (state.redeemRequests.length === 0) {
+        rList.innerHTML = `<div class="empty-box">No reward redemption requests yet. Complete a card &amp; tap <strong>Claim at Counter</strong>.</div>`;
+      } else {
+        rList.innerHTML = state.redeemRequests.map(req => {
+          const c = getCustomer(req.phone);
+          if (!c) return "";
+          return `
+            <div class="req-card redeem-req">
+              <div style="display:flex; align-items:center; gap:11px;">
+                ${renderCustomerAvatarSmall(c)}
+                <div>
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span class="req-name">${escapeHtml(c.name)}</span>
+                    <span class="req-badge redeem">${escapeHtml(c.voucher)}</span>
+                  </div>
+                  <div class="req-meta">Reward: <strong>${escapeHtml(c.reward)}</strong> • ${escapeHtml(c.phone)}</div>
+                </div>
+              </div>
+              <div class="req-actions">
+                <button type="button" class="btn-approve" onclick="markRewardClaimed('${escapeAttr(req.id)}')">Mark Claimed &amp; Reset 0/${c.target} ✓</button>
+              </div>
+            </div>`;
+        }).join("");
+      }
+
+      const logEl = document.getElementById("ownerApprovedLog");
+      if (state.approvedLog.length === 0) {
+        logEl.innerHTML = `<div class="empty-box">Approved requests will appear here.</div>`;
+      } else {
+        logEl.innerHTML = state.approvedLog.slice(0, 8).map(l => {
+          const c = getCustomer(l.phone);
+          return `
+            <div class="log-row">
+              <div style="display:flex; align-items:center; gap:10px;">
+                ${renderCustomerAvatarSmall(c || { name: l.name, photo: "" })}
+                <div>
+                  <strong>${escapeHtml(l.name)}</strong> <span style="color:var(--muted);">(${escapeHtml(l.phone)})</span>
+                  <div style="font-size:11px; color:var(--muted);">${escapeHtml(l.progress)} • ${escapeHtml(l.time)}</div>
+                </div>
+              </div>
+              <span class="approved-pill">Approved ✓</span>
+            </div>`;
+        }).join("");
+      }
+    }
+
+    function renderOwnerCustomers() {
+      const q = (document.getElementById("ownerSearchInput").value || "").trim().toLowerCase();
+      const filtered = state.customers.filter(c =>
+        c.name.toLowerCase().includes(q) ||
+        c.phone.includes(q) ||
+        (c.id && c.id.toLowerCase().includes(q))
+      );
+      const list = document.getElementById("ownerCustomersList");
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty-box">No customer found matching "${escapeHtml(q)}".</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(c => {
+        let dots = "";
+        for (let i = 1; i <= c.target; i++) {
+          dots += `<span class="mini-dot ${i <= c.stamps ? "filled" : ""}">${i <= c.stamps ? "✓" : i}</span>`;
+        }
+        const isOnPhone = state.activePhone === c.phone;
+        return `
+          <div class="cust-row-card ${isOnPhone ? "active-on-phone" : ""}">
+            <div style="display:flex; align-items:flex-start; gap:12px; flex:1; min-width:220px;">
+              ${renderCustomerAvatarSmall(c)}
+              <div style="flex:1;">
+                <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                  <strong style="font-size:15px;">${escapeHtml(c.name)}</strong>
+                  <span style="font-size:12px; color:var(--muted);">${escapeHtml(c.phone)}</span>
+                  ${isOnPhone ? `<span class="vip-badge">On Phone</span>` : ""}
+                </div>
+                <div class="mini-dots">
+                  ${dots}
+                  <span style="font-size:12px; font-weight:700; margin-left:4px;">${c.stamps}/${c.target}</span>
+                </div>
+                <div style="font-size:12px; color:#6B4F12; font-weight:700; margin-top:6px;">
+                  ${c.isCustomReward ? "Custom:" : "Default:"} ${escapeHtml(c.reward)}
+                  ${c.secretReward ? `<span style="font-size:10px; color:var(--muted); margin-left:4px;">(Hidden until Scratch)</span>` : ""}
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-small dark" onclick="ownerDirectAddStamp('${escapeAttr(c.phone)}')">+1 Stamp</button>
+              <button type="button" class="btn-small gold" onclick="openRewardModal('${escapeAttr(c.phone)}')">Edit Reward</button>
+              <button type="button" class="btn-small" onclick="switchActiveCustomer('${escapeAttr(c.phone)}')">View Phone</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderOwnerCatalog() {
+      document.getElementById("defaultRewardInput").value = state.defaultReward;
+      document.getElementById("defaultTargetInput").value = state.defaultTarget;
+      document.getElementById("defaultTreatUrlInput").value =
+        (state.defaultTreatImage && state.defaultTreatImage.startsWith("http")) ? state.defaultTreatImage : "";
+      const treatPreview = document.getElementById("treatPhotoPreview");
+      treatPreview.innerHTML = state.defaultTreatImage
+        ? `<img src="${escapeAttr(state.defaultTreatImage)}" alt="Treat Preview" onerror="this.src='${FALLBACK_IMG}'" />`
+        : "No Photo";
+
+      document.getElementById("catalogCountLabel").textContent = state.catalog.length;
+      const grid = document.getElementById("ownerCatalogGrid");
+      if (state.catalog.length === 0) {
+        grid.innerHTML = `<div class="empty-box" style="grid-column:1/-1;">No products added yet. Add your first high-res item above!</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.catalog.map(p => `
+        <div class="owner-prod-card">
+          <div class="owner-prod-img">
+            <img src="${escapeAttr(p.image || FALLBACK_IMG)}" alt="${escapeAttr(p.name)}" onerror="this.src='${FALLBACK_IMG}'" />
+          </div>
+          <div class="owner-prod-body">
+            <span class="lookbook-cat">${escapeHtml(p.category)}</span>
+            <strong style="font-size:13.5px;">${escapeHtml(p.name)}</strong>
+            <span style="font-size:11.5px; color:var(--muted);">${escapeHtml(p.desc)}</span>
+            <strong style="font-size:15px; margin-top:4px;">₹${Number(p.price || 0).toLocaleString("en-IN")}</strong>
+            <div style="display:flex; gap:6px; margin-top:8px;">
+              <button type="button" class="btn-small gold" style="flex:1;" onclick="openEditProductModal('${escapeAttr(p.id)}')">Edit / Photo</button>
+              <button type="button" class="btn-small danger" onclick="deleteCatalogProduct('${escapeAttr(p.id)}')">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /* ---------------- APPROVAL & REWARD LOGIC ---------------- */
+    function addStampToCustomer(c, sourceLabel) {
+      if (c.stamps >= c.target) {
+        showToast(`${c.name} already has ${c.target}/${c.target} stamps!`);
+        return false;
+      }
+      c.stamps += 1;
+      c.lifetimeStamps += 1;
+      state.stampsIssued += 1;
+
+      const completed = c.stamps >= c.target;
+      if (completed) c.scratched = false;
+
+      const progressText = completed
+        ? `Stamp #${c.stamps} Approved — Card Complete! ✓`
+        : `Stamp #${c.stamps} ${sourceLabel} ✓`;
+
+      c.history.unshift({ text: progressText, time: nowTime() });
+      state.approvedLog.unshift({
+        name: c.name,
+        phone: c.phone,
+        progress: completed ? `Stamp ${c.stamps} of ${c.target} — Scratch Card Unlocked` : `Stamp ${c.stamps} of ${c.target} Approved`,
+        time: nowTime()
+      });
+      return completed;
+    }
+
+    function approveStampRequest(reqId) {
+      const idx = state.pendingRequests.findIndex(r => r.id === reqId);
+      if (idx === -1) return;
+      const req = state.pendingRequests[idx];
+      const c = getCustomer(req.phone);
+      state.pendingRequests.splice(idx, 1);
+
+      if (c) {
+        const completed = addStampToCustomer(c, "Approved at Counter");
+        state.activePhone = c.phone;
+        saveState();
+        renderAll();
+        if (completed) {
+          showToast(`${c.name} completed ${c.target}/${c.target}! Scratch Card unlocked.`);
+          setTimeout(() => openScratchModal(), 350);
+        } else {
+          showToast(`Approved! ${c.name} now has ${c.stamps}/${c.target} stamps.`);
+        }
+      }
+    }
+
+    function rejectStampRequest(reqId) {
+      state.pendingRequests = state.pendingRequests.filter(r => r.id !== reqId);
+      saveState();
+      renderAll();
+      showToast("Stamp request rejected.");
+    }
+
+    function ownerDirectAddStamp(phone) {
+      const c = getCustomer(phone);
+      if (!c) return;
+      state.pendingRequests = state.pendingRequests.filter(r => r.phone !== phone);
+      const completed = addStampToCustomer(c, "Added by Owner");
+      state.activePhone = c.phone;
+      saveState();
+      renderAll();
+      if (completed) {
+        showToast(`${c.name} reached ${c.target}/${c.target}! Scratch Card ready.`);
+        setTimeout(() => openScratchModal(), 300);
+      } else {
+        showToast(`+1 Stamp added for ${c.name} (${c.stamps}/${c.target})`);
+      }
+    }
+
+    function requestRewardClaim() {
+      const c = state.activePhone ? getCustomer(state.activePhone) : null;
+      if (!c || c.stamps < c.target) return;
+      if (!getRedeemPending(c.phone)) {
+        state.redeemRequests.unshift({
+          id: "red-" + Date.now(),
+          phone: c.phone,
+          time: nowTime()
+        });
+      }
+      closeModals();
+      saveState();
+      renderAll();
+      showToast("Claim sent to Owner Dashboard! Counter can mark claimed now.");
+    }
+
+    function markRewardClaimed(reqId) {
+      const idx = state.redeemRequests.findIndex(r => r.id === reqId);
+      if (idx === -1) return;
+      const req = state.redeemRequests[idx];
+      const c = getCustomer(req.phone);
+      state.redeemRequests.splice(idx, 1);
+
+      if (c) {
+        c.rewardsWon += 1;
+        state.rewardsClaimed += 1;
+        c.redeemedHistory = c.redeemedHistory || [];
+        c.redeemedHistory.unshift({ reward: c.reward, time: nowTime() });
+        c.history.unshift({ text: `Reward Claimed: ${c.reward} ✓`, time: nowTime() });
+        c.stamps = 0;
+        c.scratched = false;
+        state.approvedLog.unshift({
+          name: c.name,
+          phone: c.phone,
+          progress: `Reward Claimed (${c.reward}) — Card Reset 0/${c.target}`,
+          time: nowTime()
+        });
+        saveState();
+        renderAll();
+        showToast(`Reward marked claimed! ${c.name}'s card reset to 0/${c.target}.`);
+      }
+    }
+
+    /* ---------------- REGISTRATION & LOCKED PROFILE PHOTO MODAL ---------------- */
+    function openRegModal(mode) {
+      regMode = mode;
+      const cust = state.activePhone ? getCustomer(state.activePhone) : null;
+      const isEdit = mode === "edit" && Boolean(cust);
+
+      const nameInput = document.getElementById("regName");
+      const phoneInput = document.getElementById("regPhone");
+      const photoSection = document.getElementById("profilePhotoSection");
+      const lockNotice = document.getElementById("regLockNotice");
+      const lockNoticeText = document.getElementById("regLockNoticeText");
+
+      document.getElementById("regTitle").textContent = isEdit ? "Edit Profile" : "Join TAMRAT VIP Card";
+      document.getElementById("regDesc").textContent = isEdit
+        ? "Add or update your VIP Pass profile photo. Name & mobile number are permanently locked."
+        : "Enter your Full Name & 10-digit Mobile Number to send your Stamp Request to the counter.";
+      document.getElementById("regSubmitBtn").textContent = isEdit ? "Save Profile Photo ✓" : "Submit & Request Stamp";
+
+      nameInput.value = isEdit ? cust.name : "";
+      phoneInput.value = isEdit ? cust.phone : "";
+
+      // Strictly lock Name and Mobile Number in Edit Profile mode
+      nameInput.disabled = isEdit;
+      nameInput.readOnly = isEdit;
+      phoneInput.disabled = isEdit;
+      phoneInput.readOnly = isEdit;
+      document.getElementById("regNameLock").classList.toggle("show", isEdit);
+      document.getElementById("regPhoneLock").classList.toggle("show", isEdit);
+
+      lockNotice.classList.add("show");
+      lockNoticeText.textContent = isEdit
+        ? "Locked — Name & mobile number cannot be changed once registered. Contact store counter for help."
+        : "Note: Once registered, your Name & Mobile Number will be permanently locked to your VIP Pass.";
+
+      if (isEdit) {
+        photoSection.style.display = "flex";
+        pendingProfilePhoto = cust.photo || "";
+        document.getElementById("profilePhotoInput").value = "";
+        updateProfilePhotoPreview(cust.name, pendingProfilePhoto);
+      } else {
+        photoSection.style.display = "none";
+        pendingProfilePhoto = "";
+      }
+
+      document.getElementById("regModal").classList.add("open");
+    }
+
+    function handleProfilePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Please select a valid image file");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        pendingProfilePhoto = e.target.result;
+        const cust = state.activePhone ? getCustomer(state.activePhone) : null;
+        updateProfilePhotoPreview(cust ? cust.name : "T", pendingProfilePhoto);
+        showToast("Photo selected — tap Save Profile Photo ✓");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removePendingProfilePhoto() {
+      pendingProfilePhoto = "";
+      document.getElementById("profilePhotoInput").value = "";
+      const cust = state.activePhone ? getCustomer(state.activePhone) : null;
+      updateProfilePhotoPreview(cust ? cust.name : "T", "");
+    }
+
+    function updateProfilePhotoPreview(name, photoSrc) {
+      const preview = document.getElementById("profileAvatarPreview");
+      const removeBtn = document.getElementById("removeProfilePhotoBtn");
+      const btnLabel = document.getElementById("profilePhotoBtnLabel");
+      if (photoSrc) {
+        preview.innerHTML = `<img src="${escapeAttr(photoSrc)}" alt="${escapeAttr(name)}" />`;
+        removeBtn.style.display = "inline-block";
+        btnLabel.textContent = "Change Photo";
+      } else {
+        preview.textContent = getInitials(name);
+        removeBtn.style.display = "none";
+        btnLabel.textContent = "Add Profile Photo";
+      }
+    }
+
+    function submitRegistration(e) {
+      e.preventDefault();
+
+      if (regMode === "edit" && state.activePhone) {
+        // Strictly update ONLY the customer's profile photo — Name & Phone remain locked
+        const cust = getCustomer(state.activePhone);
+        if (cust) {
+          cust.photo = pendingProfilePhoto || "";
+        }
+        closeModals();
+        saveState();
+        renderAll();
+        showToast(cust && cust.photo ? "Profile photo updated & synced ✓" : "Profile photo removed ✓");
+        return;
+      }
+
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+
+      let cust = getCustomer(phone);
+      let isNew = false;
+      if (!cust) {
+        isNew = true;
+        const num = Math.floor(100 + Math.random() * 900);
+        cust = {
+          id: "#TMR-" + num,
+          voucher: "TAMRAT-VIP-" + num,
+          name,
+          phone,
+          photo: "",
+          stamps: 0,
+          target: state.defaultTarget || 5,
+          lifetimeStamps: 0,
+          rewardsWon: 0,
+          reward: state.defaultReward,
+          isCustomReward: false,
+          secretReward: false,
+          scratched: false,
+          history: [],
+          redeemedHistory: []
+        };
+        state.customers.unshift(cust);
+      }
+
+      state.activePhone = phone;
+      if (!getPending(phone) && cust.stamps < cust.target) {
+        state.pendingRequests.unshift({
+          id: "req-" + Date.now(),
+          phone,
+          isNew,
+          time: nowTime()
+        });
+      }
+
+      closeModals();
+      setPhoneTab("home");
+      saveState();
+      renderAll();
+      showToast("Stamp Request sent to Owner Dashboard!");
+    }
+
+    /* ---------------- GOLD FOIL SCRATCH CARD ---------------- */
+    function openScratchModal() {
+      const cust = state.activePhone ? getCustomer(state.activePhone) : null;
+      if (!cust) return;
+
+      document.getElementById("scratchRewardTitle").textContent = cust.reward;
+      document.getElementById("scratchVoucherCode").textContent = cust.voucher;
+      document.getElementById("scratchClaimBtn").style.display = cust.scratched ? "flex" : "none";
+      document.getElementById("scratchQuickRevealBtn").style.display = cust.scratched ? "none" : "inline-block";
+      document.getElementById("scratchModal").classList.add("open");
+
+      setTimeout(() => initScratchCanvas(cust.scratched), 40);
+    }
+
+    function initScratchCanvas(alreadyScratched) {
+      const canvas = document.getElementById("scratchCanvas");
+      const stage = document.getElementById("scratchStage");
+      const rect = stage.getBoundingClientRect();
+      canvas.width = Math.max(260, Math.floor(rect.width));
+      canvas.height = Math.max(160, Math.floor(rect.height));
+
+      scratchCtx = canvas.getContext("2d");
+      scratchRevealed = Boolean(alreadyScratched);
+      scratchPointsCount = 0;
+
+      if (alreadyScratched) {
+        scratchCtx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.style.pointerEvents = "none";
+        return;
+      }
+
+      canvas.style.pointerEvents = "auto";
+      const grad = scratchCtx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#E7CB80");
+      grad.addColorStop(0.45, "#C59B43");
+      grad.addColorStop(0.75, "#F3DEA0");
+      grad.addColorStop(1, "#A87E2A");
+
+      scratchCtx.globalCompositeOperation = "source-over";
+      scratchCtx.fillStyle = grad;
+      scratchCtx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Subtle metallic diagonal sheen lines
+      scratchCtx.strokeStyle = "rgba(255,255,255,0.2)";
+      scratchCtx.lineWidth = 2;
+      for (let x = -canvas.height; x < canvas.width + canvas.height; x += 22) {
+        scratchCtx.beginPath();
+        scratchCtx.moveTo(x, 0);
+        scratchCtx.lineTo(x + canvas.height, canvas.height);
+        scratchCtx.stroke();
+      }
+
+      scratchCtx.fillStyle = "#1B160B";
+      scratchCtx.font = "800 16px 'Plus Jakarta Sans', sans-serif";
+      scratchCtx.textAlign = "center";
+      scratchCtx.fillText("SCRATCH GOLD FOIL", canvas.width / 2, canvas.height / 2 - 4);
+      scratchCtx.font = "600 11.5px 'Plus Jakarta Sans', sans-serif";
+      scratchCtx.fillText("TAMRAT STORE™ VIP REWARD", canvas.width / 2, canvas.height / 2 + 18);
+    }
+
+    function getCanvasPos(canvas, e) {
+      const rect = canvas.getBoundingClientRect();
+      const point = e.touches && e.touches[0] ? e.touches[0] : e;
+      return {
+        x: ((point.clientX - rect.left) / rect.width) * canvas.width,
+        y: ((point.clientY - rect.top) / rect.height) * canvas.height
+      };
+    }
+
+    function scratchAt(e) {
+      if (!isScratching || !scratchCtx || scratchRevealed) return;
+      const canvas = document.getElementById("scratchCanvas");
+      const pos = getCanvasPos(canvas, e);
+
+      scratchCtx.globalCompositeOperation = "destination-out";
+      scratchCtx.beginPath();
+      scratchCtx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+      scratchCtx.fill();
+
+      scratchPointsCount += 1;
+      if (scratchPointsCount > 24) {
+        revealScratchImmediately();
+      }
+    }
+
+    function revealScratchImmediately() {
+      const canvas = document.getElementById("scratchCanvas");
+      if (scratchCtx) {
+        scratchCtx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      canvas.style.pointerEvents = "none";
+      scratchRevealed = true;
+
+      const cust = state.activePhone ? getCustomer(state.activePhone) : null;
+      if (cust) {
+        cust.scratched = true;
+        saveState();
+        renderAll();
+      }
+      document.getElementById("scratchClaimBtn").style.display = "flex";
+      document.getElementById("scratchQuickRevealBtn").style.display = "none";
+      showToast("Reward Revealed! Tap Claim at Counter.");
+    }
+
+    (function bindScratchEvents() {
+      const canvas = document.getElementById("scratchCanvas");
+      canvas.addEventListener("mousedown", e => { isScratching = true; scratchAt(e); });
+      window.addEventListener("mouseup", () => { isScratching = false; });
+      canvas.addEventListener("mousemove", scratchAt);
+
+      canvas.addEventListener("touchstart", e => { e.preventDefault(); isScratching = true; scratchAt(e); }, { passive: false });
+      canvas.addEventListener("touchmove", e => { e.preventDefault(); scratchAt(e); }, { passive: false });
+      window.addEventListener("touchend", () => { isScratching = false; });
+    })();
+
+    /* ---------------- OWNER CUSTOM REWARD MODAL ---------------- */
+    function openRewardModal(phone) {
+      const c = getCustomer(phone);
+      if (!c) return;
+      document.getElementById("rewardCustPhone").value = c.phone;
+      document.getElementById("rewardModalSub").textContent = `Customizing VIP reward for ${c.name} (${c.phone})`;
+      document.getElementById("customRewardText").value = c.reward;
+      document.getElementById("customRewardTarget").value = c.target;
+      document.getElementById("customSecretCheck").checked = Boolean(c.secretReward);
+      document.getElementById("rewardModal").classList.add("open");
+    }
+
+    function saveCustomReward(e) {
+      e.preventDefault();
+      const phone = document.getElementById("rewardCustPhone").value;
+      const c = getCustomer(phone);
+      if (!c) return;
+      c.reward = document.getElementById("customRewardText").value.trim();
+      c.target = Math.max(3, Math.min(10, parseInt(document.getElementById("customRewardTarget").value, 10) || 5));
+      c.secretReward = document.getElementById("customSecretCheck").checked;
+      c.isCustomReward = true;
+      closeModals();
+      saveState();
+      renderAll();
+      showToast(`Custom reward updated for ${c.name} ✓`);
+    }
+
+    /* ---------------- HIGH-RES CATALOG & SETTINGS ---------------- */
+    function readImageWithResolution(file, callback) {
+      if (!file || !file.type.startsWith("image/")) {
+        showToast("Please select a valid image file");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const dataUrl = ev.target.result;
+        const img = new Image();
+        img.onload = function() {
+          callback(dataUrl, `${img.naturalWidth} × ${img.naturalHeight} px`);
+        };
+        img.onerror = function() {
+          callback(dataUrl, "High-Res Ready");
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleTreatImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      readImageWithResolution(file, (dataUrl) => {
+        pendingTreatImage = dataUrl;
+        document.getElementById("treatPhotoPreview").innerHTML = `<img src="${escapeAttr(dataUrl)}" alt="Treat" />`;
+        showToast("Treat photo ready — click Save Store Defaults ✓");
+      });
+    }
+
+    function handleTreatUrlInput(val) {
+      const trimmed = val.trim();
+      if (trimmed) {
+        pendingTreatImage = trimmed;
+        document.getElementById("treatPhotoPreview").innerHTML = `<img src="${escapeAttr(trimmed)}" alt="Treat" onerror="this.src='${FALLBACK_IMG}'" />`;
+      }
+    }
+
+    function saveStoreDefaults(e) {
+      e.preventDefault();
+      state.defaultReward = document.getElementById("defaultRewardInput").value.trim();
+      state.defaultTarget = Math.max(3, Math.min(10, parseInt(document.getElementById("defaultTargetInput").value, 10) || 5));
+      if (pendingTreatImage) state.defaultTreatImage = pendingTreatImage;
+
+      state.customers.forEach(c => {
+        if (!c.isCustomReward) {
+          c.reward = state.defaultReward;
+          c.target = state.defaultTarget;
+        }
+      });
+
+      saveState();
+      renderAll();
+      showToast("Store defaults & treat photo saved ✓");
+    }
+
+    function handleAddProductImageFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      readImageWithResolution(file, (dataUrl, resLabel) => {
+        pendingAddImage = dataUrl;
+        document.getElementById("addProdPreview").innerHTML = `<img src="${escapeAttr(dataUrl)}" alt="New Product" />`;
+        document.getElementById("addProdResBadge").innerHTML = `<span class="res-badge">HD • ${escapeHtml(resLabel)}</span>`;
+      });
+    }
+
+    function handleAddProductImageUrl(val) {
+      const trimmed = val.trim();
+      if (trimmed) {
+        pendingAddImage = trimmed;
+        document.getElementById("addProdPreview").innerHTML = `<img src="${escapeAttr(trimmed)}" alt="New Product" onerror="this.src='${FALLBACK_IMG}'" />`;
+        document.getElementById("addProdResBadge").innerHTML = `<span class="res-badge">URL Linked</span>`;
+      }
+    }
+
+    function addCatalogProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById("newProdName").value.trim();
+      const category = document.getElementById("newProdCat").value;
+      const price = parseInt(document.getElementById("newProdPrice").value, 10) || 999;
+      const desc = document.getElementById("newProdDesc").value.trim();
+      const urlVal = document.getElementById("newProdUrl").value.trim();
+
+      state.catalog.unshift({
+        id: "prod-" + Date.now(),
+        name,
+        category,
+        price,
+        desc,
+        image: pendingAddImage || urlVal || FALLBACK_IMG
+      });
+
+      e.target.reset();
+      pendingAddImage = "";
+      document.getElementById("addProdPreview").textContent = "Preview";
+      document.getElementById("addProdResBadge").innerHTML = "";
+      saveState();
+      renderAll();
+      showToast(`"${name}" added to TAMRAT Lookbook ✓`);
+    }
+
+    function openEditProductModal(prodId) {
+      const p = state.catalog.find(item => item.id === prodId);
+      if (!p) return;
+      document.getElementById("editProdId").value = p.id;
+      document.getElementById("editProdName").value = p.name;
+      document.getElementById("editProdCat").value = p.category;
+      document.getElementById("editProdPrice").value = p.price;
+      document.getElementById("editProdDesc").value = p.desc;
+      document.getElementById("editProdUrl").value = (p.image && p.image.startsWith("http")) ? p.image : "";
+      document.getElementById("editProdFile").value = "";
+      pendingEditImage = p.image || "";
+      document.getElementById("editProdPreview").innerHTML = `<img src="${escapeAttr(p.image || FALLBACK_IMG)}" alt="${escapeAttr(p.name)}" onerror="this.src='${FALLBACK_IMG}'" />`;
+      document.getElementById("editProdResBadge").innerHTML = "";
+      document.getElementById("editProdModal").classList.add("open");
+    }
+
+    function handleEditProductImageFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      readImageWithResolution(file, (dataUrl, resLabel) => {
+        pendingEditImage = dataUrl;
+        document.getElementById("editProdPreview").innerHTML = `<img src="${escapeAttr(dataUrl)}" alt="Edited Product" />`;
+        document.getElementById("editProdResBadge").innerHTML = `<span class="res-badge">HD • ${escapeHtml(resLabel)}</span>`;
+      });
+    }
+
+    function handleEditProductImageUrl(val) {
+      const trimmed = val.trim();
+      if (trimmed) {
+        pendingEditImage = trimmed;
+        document.getElementById("editProdPreview").innerHTML = `<img src="${escapeAttr(trimmed)}" alt="Edited Product" onerror="this.src='${FALLBACK_IMG}'" />`;
+      }
+    }
+
+    function saveEditedProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById("editProdId").value;
+      const p = state.catalog.find(item => item.id === id);
+      if (!p) return;
+
+      p.name = document.getElementById("editProdName").value.trim();
+      p.category = document.getElementById("editProdCat").value;
+      p.price = parseInt(document.getElementById("editProdPrice").value, 10) || p.price;
+      p.desc = document.getElementById("editProdDesc").value.trim();
+      if (pendingEditImage) p.image = pendingEditImage;
+
+      closeModals();
+      saveState();
+      renderAll();
+      showToast(`"${p.name}" updated in Explore Lookbook ✓`);
+    }
+
+    function deleteCatalogProduct(prodId) {
+      state.catalog = state.catalog.filter(item => item.id !== prodId);
+      saveState();
+      renderAll();
+      showToast("Product removed from Lookbook");
+    }
+
+    function openLightbox(prodId) {
+      const p = state.catalog.find(item => item.id === prodId);
+      if (!p) return;
+      const img = document.getElementById("lightboxImg");
+      img.src = p.image || FALLBACK_IMG;
+      img.onerror = function() { this.src = FALLBACK_IMG; };
+      document.getElementById("lightboxCat").textContent = p.category;
+      document.getElementById("lightboxName").textContent = p.name;
+      document.getElementById("lightboxDesc").textContent = p.desc;
+      document.getElementById("lightboxPrice").textContent = `₹${Number(p.price || 0).toLocaleString("en-IN")}`;
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function openQrStandModal() {
+      document.getElementById("qrStandModal").classList.add("open");
+    }
+
+    function openResetConfirmModal() {
+      document.getElementById("resetConfirmModal").classList.add("open");
+    }
+
+    function confirmResetDemo() {
+      state = getDefaultState();
+      pendingAddImage = "";
+      pendingEditImage = "";
+      pendingTreatImage = state.defaultTreatImage;
+      pendingProfilePhoto = "";
+      saveState();
+      closeModals();
+      renderAll();
+      showToast("Demo data reset ✓");
+    }
+
+    function exportCustomersCsv() {
+      const headers = ["Member ID", "Name", "Mobile", "Current Stamps", "Target", "Lifetime Stamps", "Rewards Won", "Assigned Reward"];
+      const rows = state.customers.map(c => [
+        c.id,
+        `"${String(c.name).replace(/"/g, '""')}"`,
+        c.phone,
+        c.stamps,
+        c.target,
+        c.lifetimeStamps,
+        c.rewardsWon,
+        `"${String(c.reward).replace(/"/g, '""')}"`
+      ].join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tamrat-store-customers.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Customer CSV downloaded ✓");
+    }
+
+    function renderAll() {
+      renderTopSwitcher();
+      renderPhoneHome();
+      renderPhoneExplore();
+      renderPhoneReward();
+      renderPhoneProfile();
+      renderOwnerStats();
+      renderOwnerRequests();
+      renderOwnerCustomers();
+      renderOwnerCatalog();
+    }
+
+    window.addEventListener("DOMContentLoaded", function() {
+      renderAll();
+      setPhoneTab(activePhoneTab);
+      setOwnerTab(activeOwnerTab);
+    });
+  </script>
+</body>
+</html>
