@@ -22,6 +22,8 @@
       --border: #EAE6DD;
       --green: #15803D;
       --green-bg: #DCFCE7;
+      --danger: #DC2626;
+      --danger-bg: #FEE2E2;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -54,8 +56,8 @@
       gap: 10px;
     }
     .topbar-logo {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       background: #191816;
       border: 2px solid var(--gold);
@@ -216,7 +218,7 @@
       gap: 4px;
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.11em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--gold);
       margin-top: 3px;
@@ -354,6 +356,11 @@
       background: linear-gradient(135deg, #F0D68F 0%, #C69E4B 100%);
       color: #11100E;
       border-color: #B48A34;
+    }
+    .btn-primary.danger-cta {
+      background: linear-gradient(180deg, #DC2626 0%, #991B1B 100%);
+      color: #FFFFFF;
+      border-color: #B91C1C;
     }
 
     .btn-ghost {
@@ -970,10 +977,15 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.14s ease, border-color 0.14s ease;
     }
     .btn-small.dark { background: var(--black); color: #FFFFFF; border-color: var(--black); }
     .btn-small.gold { background: #FBF3DC; color: #7C5B12; border-color: rgba(198, 158, 75, 0.55); }
-    .btn-small.danger { background: #FEE2E2; color: #991B1B; border-color: #FECACA; }
+    .btn-small.danger { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+    .btn-small.danger:hover { background: #FEE2E2; border-color: #F87171; }
 
     /* CATALOG & IMAGE UPLOADER */
     .settings-grid {
@@ -1014,6 +1026,17 @@
     }
     .form-group input:focus,
     .form-group select:focus { border-color: var(--black); }
+    .form-group input.input-invalid { border-color: var(--danger); background: #FFF8F8; }
+
+    .field-error {
+      display: none;
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 600;
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+    .field-error.show { display: block; }
 
     .file-drop-label {
       display: inline-flex;
@@ -1159,6 +1182,18 @@
       text-align: left;
     }
     .lock-notice.show { display: flex; }
+
+    /* DELETE SUMMARY BOX */
+    .delete-summary {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .delete-summary strong { display: block; font-size: 15px; color: #991B1B; }
+    .delete-summary span { display: block; font-size: 12.5px; color: #7F1D1D; margin-top: 2px; }
 
     /* MODALS */
     .modal {
@@ -1327,12 +1362,12 @@
     <div class="topbar-brand">
       <div class="topbar-logo">TAMRAT</div>
       <div class="topbar-title">
-        <strong>TAMRAT STORE™ • Alwar</strong>
-        <span>Customer QR Loyalty Card + Live Owner Dashboard</span>
+        <strong>BrandBoard By Swastik • TAMRAT STORE™</strong>
+        <span>Alwar, Rajasthan • Live Customer QR + Owner Dashboard</span>
       </div>
     </div>
     <div class="topbar-controls">
-      <select id="customerSwitcher" class="topbar-select" onchange="switchActiveCustomer(this.value)" aria-label="Simulate Customer Phone">
+      <select id="customerSwitcher" class="topbar-select" onchange="switchActiveCustomer(this.value)" aria-label="Simulate Customer Session">
         <!-- Populated dynamically -->
       </select>
       <button type="button" class="topbar-btn gold-solid" onclick="openQrStandModal()">QR Stand Preview</button>
@@ -1340,7 +1375,7 @@
     </div>
   </header>
 
-  <!-- MAIN WORKSPACE -->
+  <!-- MAIN SPLIT WORKSPACE -->
   <main class="workspace">
     <!-- LEFT COLUMN: CUSTOMER MOBILE VIEW -->
     <section class="phone-column">
@@ -1354,7 +1389,7 @@
                 <div class="shop-logo">TAMRAT</div>
                 <div class="shop-info">
                   <strong>TAMRAT STORE™</strong>
-                  <span>ALWAR CLOTHING • VIP ✓</span>
+                  <span>ALWAR, RAJASTHAN • VERIFIED PARTNER ✓</span>
                 </div>
               </div>
               <div class="stamp-count" id="heroStampCount">0 of 5 Stamps</div>
@@ -1368,7 +1403,7 @@
                 <div class="treat-row">
                   <div class="treat-thumb" id="homeTreatThumb"></div>
                   <div class="treat-text">
-                    <small>YOUR NEXT REWARD</small>
+                    <small>YOUR NEXT TREAT</small>
                     <strong id="homeRewardText">Flat ₹500 Off on Next Bill</strong>
                     <span id="homeRemainingText">Collect 5 more stamps</span>
                   </div>
@@ -1376,14 +1411,14 @@
               </div>
 
               <div class="card">
-                <div class="card-label">DIGITAL STAMP CARD</div>
+                <div class="card-label">STAMP CARD</div>
                 <div class="stamps-row" id="homeStampsRow"></div>
                 <div class="status-text" id="homeStatusText">Tap below to register &amp; collect your first stamp!</div>
                 <button type="button" class="btn-primary" id="homeMainBtn" onclick="handlePhonePrimaryAction()"></button>
               </div>
 
               <div class="card">
-                <div class="card-label">RATE &amp; FOLLOW TAMRAT STORE™</div>
+                <div class="card-label">RATE &amp; FOLLOW US</div>
                 <div class="action-list">
                   <a class="action-link" href="https://maps.app.goo.gl/BVgF81cS2j2Te4cL8" target="_blank" rel="noopener noreferrer">
                     <span class="action-left">
@@ -1501,7 +1536,7 @@
       <div class="owner-header">
         <div>
           <h2>TAMRAT STORE™ — Owner Dashboard</h2>
-          <p>Approve counter stamps, assign individual customer rewards &amp; manage high-res lookbook</p>
+          <p>Approve counter stamps, assign custom rewards, delete records &amp; manage high-res lookbook</p>
         </div>
         <button type="button" class="topbar-btn gold-solid" onclick="exportCustomersCsv()">Export Customers CSV</button>
       </div>
@@ -1547,7 +1582,7 @@
         <div class="section-heading" style="margin-top:20px;"><span>Pending Reward Redemptions</span></div>
         <div id="ownerRedeemList"></div>
 
-        <div class="section-heading" style="margin-top:20px;"><span>Recent Approved Log</span></div>
+        <div class="section-heading" style="margin-top:20px;"><span>Approved Requests Log</span></div>
         <div id="ownerApprovedLog"></div>
       </div>
 
@@ -1601,7 +1636,7 @@
             <form onsubmit="addCatalogProduct(event)">
               <div class="form-group">
                 <label for="newProdName">Product Name</label>
-                <input type="text" id="newProdName" placeholder="e.g., Heavyweight Boxy Hoodie" required />
+                <input type="text" id="newProdName" placeholder="Enter product name" required />
               </div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
                 <div class="form-group">
@@ -1616,12 +1651,12 @@
                 </div>
                 <div class="form-group">
                   <label for="newProdPrice">Price (₹)</label>
-                  <input type="number" id="newProdPrice" min="99" placeholder="1499" required />
+                  <input type="number" id="newProdPrice" min="99" placeholder="Enter price" required />
                 </div>
               </div>
               <div class="form-group">
                 <label for="newProdDesc">Short Fabric / Fit Tagline</label>
-                <input type="text" id="newProdDesc" placeholder="e.g., 320 GSM Cotton • Drop Shoulder" required />
+                <input type="text" id="newProdDesc" placeholder="Enter fabric or fit details" required />
               </div>
               <div class="form-group">
                 <label>High-Resolution Product Photo</label>
@@ -1655,10 +1690,10 @@
     <div class="modal-box">
       <h3 id="regTitle">Join TAMRAT VIP Card</h3>
       <p id="regDesc">Enter your Full Name &amp; 10-digit Mobile Number to send your Stamp Request to the counter.</p>
-      <form onsubmit="submitRegistration(event)">
+      <form onsubmit="submitRegistration(event)" novalidate>
         <!-- PROFILE PHOTO UPLOADER (SHOWN IN EDIT PROFILE MODE) -->
         <div class="profile-photo-uploader" id="profilePhotoSection" style="display:none;">
-          <div class="profile-avatar-preview" id="profileAvatarPreview">H</div>
+          <div class="profile-avatar-preview" id="profileAvatarPreview">T</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
             <label class="file-drop-label" for="profilePhotoInput" style="padding:8px 13px; font-size:12px;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -1672,25 +1707,42 @@
         <div class="form-group">
           <label for="regName">Full Name</label>
           <div class="locked-input-wrap">
-            <input type="text" id="regName" placeholder="e.g., Devansh Yadav" required />
+            <input
+              type="text"
+              id="regName"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              oninput="clearRegError('name')"
+            />
             <span class="lock-icon-right" id="regNameLock" title="Locked">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </span>
           </div>
+          <div class="field-error" id="regNameError"></div>
         </div>
+
         <div class="form-group">
           <label for="regPhone">10-Digit Mobile Number</label>
           <div class="locked-input-wrap">
-            <input type="tel" id="regPhone" placeholder="e.g., 9876543210" required pattern="[0-9]{10}" maxlength="10" />
+            <input
+              type="tel"
+              id="regPhone"
+              placeholder="Enter 10-digit mobile number"
+              inputmode="numeric"
+              maxlength="10"
+              autocomplete="tel"
+              oninput="sanitizePhoneInput(this); clearRegError('phone');"
+            />
             <span class="lock-icon-right" id="regPhoneLock" title="Locked">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </span>
           </div>
+          <div class="field-error" id="regPhoneError"></div>
         </div>
 
         <div class="lock-notice" id="regLockNotice">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="flex-shrink:0; margin-top:1px;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span id="regLockNoticeText">Locked — Name &amp; mobile number cannot be changed once registered. Contact store counter for help.</span>
+          <span id="regLockNoticeText">Note: Once registered, your Name &amp; Mobile Number will be permanently locked to your VIP Pass.</span>
         </div>
 
         <button type="submit" class="btn-primary" id="regSubmitBtn">Submit &amp; Request Stamp</button>
@@ -1713,8 +1765,8 @@
         <canvas id="scratchCanvas"></canvas>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px;">
-        <button type="button" class="btn-primary gold-cta" id="scratchClaimBtn" style="display:none;" onclick="requestRewardClaim()">Claim at Counter ✓</button>
-        <button type="button" class="btn-small" id="scratchQuickRevealBtn" onclick="revealScratchImmediately()">Tap to Reveal Instantly</button>
+        <button type="button" class="btn-primary gold-cta" id="scratchClaimBtn" style="display:none;" onclick="requestRewardClaim()">Claim Reward at Counter ✓</button>
+        <button type="button" class="btn-small" id="scratchQuickRevealBtn" style="justify-content:center; padding:10px;" onclick="revealScratchImmediately()">Tap to Reveal</button>
         <button type="button" class="btn-ghost" onclick="closeModals()">Close</button>
       </div>
     </div>
@@ -1729,7 +1781,7 @@
         <input type="hidden" id="rewardCustPhone" />
         <div class="form-group">
           <label for="customRewardText">Reward Title</label>
-          <input type="text" id="customRewardText" placeholder="e.g., Free Oversized Tee or Flat ₹700 Off" required />
+          <input type="text" id="customRewardText" placeholder="Enter custom reward" required />
         </div>
         <div class="form-group">
           <label for="customRewardTarget">Total Stamps Needed (3–10)</label>
@@ -1737,7 +1789,7 @@
         </div>
         <div class="form-group" style="display:flex; align-items:center; gap:9px; padding:8px 10px; background:#FAF9F6; border-radius:11px; border:1px solid var(--border);">
           <input type="checkbox" id="customSecretCheck" style="width:18px; height:18px;" />
-          <label for="customSecretCheck" style="margin:0; cursor:pointer;">Keep reward hidden as "Mystery Prize" until Scratch Card</label>
+          <label for="customSecretCheck" style="margin:0; cursor:pointer;">Hide Reward until Scratch</label>
         </div>
         <button type="submit" class="btn-primary">Save Customer Reward ✓</button>
         <button type="button" class="btn-ghost" onclick="closeModals()">Cancel</button>
@@ -1745,7 +1797,23 @@
     </div>
   </div>
 
-  <!-- MODAL 4: OWNER EDIT CATALOG PRODUCT & PHOTO -->
+  <!-- MODAL 4: OWNER DELETE CUSTOMER CONFIRMATION -->
+  <div class="modal" id="deleteCustomerModal" onclick="if(event.target === this) closeModals()">
+    <div class="modal-box">
+      <div style="width:48px; height:48px; border-radius:50%; background:#FEE2E2; color:#DC2626; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </div>
+      <h3>Delete Customer Record?</h3>
+      <p>Their stamps, reward history, and any pending requests will be permanently removed from the Owner Dashboard.</p>
+      <div class="delete-summary" id="deleteCustomerSummary"></div>
+      <div style="display:flex; gap:10px;">
+        <button type="button" class="btn-small" style="flex:1; justify-content:center; padding:12px;" onclick="closeModals()">Cancel</button>
+        <button type="button" class="btn-primary danger-cta" style="flex:1; padding:12px;" onclick="confirmDeleteCustomer()">Yes, Delete Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: OWNER EDIT CATALOG PRODUCT & PHOTO -->
   <div class="modal" id="editProdModal">
     <div class="modal-box">
       <h3>Edit Product &amp; High-Res Photo</h3>
@@ -1796,7 +1864,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: FULL-SCREEN HIGH-RES IMAGE LIGHTBOX -->
+  <!-- MODAL 6: FULL-SCREEN HIGH-RES IMAGE LIGHTBOX -->
   <div class="modal" id="lightboxModal" onclick="if(event.target === this) closeModals()">
     <div class="lightbox-box">
       <img id="lightboxImg" class="lightbox-img" src="" alt="Product high-res view" />
@@ -1814,7 +1882,7 @@
     </div>
   </div>
 
-  <!-- MODAL 6: PRINTABLE QR STANDEE PREVIEW -->
+  <!-- MODAL 7: PRINTABLE QR STANDEE PREVIEW -->
   <div class="modal" id="qrStandModal" onclick="if(event.target === this) closeModals()">
     <div class="modal-box">
       <div class="standee-card">
@@ -1822,7 +1890,6 @@
         <div style="font-size:22px; font-weight:800; margin-top:5px;">TAMRAT STORE™</div>
         <div style="font-size:12px; color:#D1CCC0; margin-top:4px;">Scan at Billing Counter • Collect 5 Stamps • Unlock Exclusive Rewards</div>
         <div class="qr-white-box">
-          <!-- Crisp inline SVG QR representation -->
           <svg viewBox="0 0 100 100" width="140" height="140" aria-label="TAMRAT Store QR Code">
             <rect width="100" height="100" fill="#FFFFFF"/>
             <rect x="6" y="6" width="24" height="24" fill="#11100E" rx="3"/>
@@ -1862,13 +1929,13 @@
     </div>
   </div>
 
-  <!-- MODAL 7: RESET DEMO CONFIRMATION (NO NATIVE CONFIRM) -->
+  <!-- MODAL 8: RESET DEMO CONFIRMATION -->
   <div class="modal" id="resetConfirmModal" onclick="if(event.target === this) closeModals()">
     <div class="modal-box">
       <h3>Reset Demo Data?</h3>
       <p>This will restore all sample TAMRAT customers, stamp history, and high-res catalog items to their original demo state.</p>
       <div style="display:flex; gap:10px;">
-        <button type="button" class="btn-small" style="flex:1; padding:12px;" onclick="closeModals()">Cancel</button>
+        <button type="button" class="btn-small" style="flex:1; justify-content:center; padding:12px;" onclick="closeModals()">Cancel</button>
         <button type="button" class="btn-primary" style="flex:1;" onclick="confirmResetDemo()">Yes, Reset</button>
       </div>
     </div>
@@ -1877,48 +1944,37 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "tamrat_store_highres_v4";
+    const STORAGE_KEY = "tamrat_store_vip_v5";
     const FALLBACK_IMG = "https://placehold.co/800x1000/191816/DFC27B?text=TAMRAT+STORE";
 
     const CHECK_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
     const STAMP_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2z"/></svg>`;
     const GIFT_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5" rx="1"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>`;
     const CLOCK_ICON = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+    const TRASH_ICON = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
+
+    const BLOCKED_DUMMY_PHONES = new Set([
+      "9876543210",
+      "1234567890",
+      "0123456789",
+      "9876543211",
+      "9012345678",
+      "8765432109",
+      "7654321098"
+    ]);
 
     function getDefaultState() {
       return {
-        activePhone: "8955237337",
+        activePhone: "",
         defaultReward: "Flat ₹500 Off on Next Bill",
         defaultTarget: 5,
         defaultTreatImage: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=1200&q=90&auto=format&fit=crop",
-        stampsIssued: 13,
-        rewardsClaimed: 2,
         customers: [
-          {
-            id: "#TMR-434",
-            voucher: "TAMRAT-VIP-434",
-            name: "Himanshu",
-            phone: "8955237337",
-            photo: "",
-            stamps: 2,
-            target: 5,
-            lifetimeStamps: 2,
-            rewardsWon: 0,
-            reward: "Flat ₹500 Off on Next Bill",
-            isCustomReward: false,
-            secretReward: false,
-            scratched: false,
-            history: [
-              { text: "Stamp #2 Approved at Counter ✓", time: "Today, 05:09 PM" },
-              { text: "Stamp #1 Approved at Counter ✓", time: "Today, 05:09 PM" }
-            ],
-            redeemedHistory: []
-          },
           {
             id: "#TMR-482",
             voucher: "TAMRAT-VIP-482",
             name: "Kabir Meena",
-            phone: "9876543210",
+            phone: "9829144820",
             photo: "",
             stamps: 4,
             target: 5,
@@ -1940,7 +1996,7 @@
             id: "#TMR-719",
             voucher: "TAMRAT-VIP-719",
             name: "Riya Jain",
-            phone: "9811229900",
+            phone: "9414288719",
             photo: "",
             stamps: 5,
             target: 5,
@@ -1962,7 +2018,7 @@
         pendingRequests: [
           {
             id: "req-demo-1",
-            phone: "9876543210",
+            phone: "9829144820",
             isNew: false,
             time: "2 mins ago"
           }
@@ -1970,14 +2026,8 @@
         redeemRequests: [],
         approvedLog: [
           {
-            name: "Himanshu",
-            phone: "8955237337",
-            progress: "Stamp 2 of 5 Approved",
-            time: "Today, 05:09 PM"
-          },
-          {
             name: "Riya Jain",
-            phone: "9811229900",
+            phone: "9414288719",
             progress: "Stamp 5 of 5 — Reward Unlocked",
             time: "Today, 12:10 PM"
           }
@@ -2046,14 +2096,13 @@
     let activeOwnerTab = "requests";
     let activeExploreCategory = "All";
     let regMode = "new";
+    let pendingDeletePhone = "";
 
-    // Temporary image buffers for Add / Edit / Treat / Profile uploaders
     let pendingAddImage = "";
     let pendingEditImage = "";
     let pendingTreatImage = state.defaultTreatImage || "";
     let pendingProfilePhoto = "";
 
-    // Scratch card interaction state
     let scratchCtx = null;
     let isScratching = false;
     let scratchRevealed = false;
@@ -2198,12 +2247,12 @@
         } else {
           status.innerHTML = `Unlocked: <strong>${escapeHtml(cust.reward)}</strong> (${escapeHtml(cust.voucher)})`;
           btn.classList.add("gold-cta");
-          btn.innerHTML = `${GIFT_ICON}<span>Claim at Counter</span>`;
+          btn.innerHTML = `${GIFT_ICON}<span>Claim Reward at Counter</span>`;
         }
       } else if (pending) {
         status.innerHTML = `Stamp request sent for <strong>${escapeHtml(cust.name)}</strong>. Ask counter to approve!`;
         btn.classList.add("pending-state");
-        btn.innerHTML = `${CLOCK_ICON}<span>Pending Counter Approval...</span>`;
+        btn.innerHTML = `${CLOCK_ICON}<span>Request Pending...</span>`;
       } else {
         status.innerHTML = `You're <strong>${remaining} stamp${remaining === 1 ? "" : "s"}</strong> away from your treat!`;
         btn.innerHTML = `${STAMP_ICON}<span>Request Stamp</span>`;
@@ -2293,7 +2342,7 @@
               <div class="voucher-pill" style="display:inline-block; margin-bottom:15px; background:#141311;">${escapeHtml(cust.voucher)}</div>
               ${redeemPend
                 ? `<button type="button" class="btn-primary pending-state">${CLOCK_ICON}<span>Sent to Counter — Show Voucher</span></button>`
-                : `<button type="button" class="btn-primary gold-cta" onclick="requestRewardClaim()">${GIFT_ICON}<span>Claim at Counter</span></button>`}
+                : `<button type="button" class="btn-primary gold-cta" onclick="requestRewardClaim()">${GIFT_ICON}<span>Claim Reward at Counter</span></button>`}
             </div>`;
         }
       } else {
@@ -2356,7 +2405,6 @@
         </div>
       `);
 
-      // Note: "Switch to New Customer Scan" button intentionally removed per user requirement
       box.innerHTML = `
         <div class="member-pass">
           <div class="pass-top">
@@ -2439,10 +2487,13 @@
 
     function renderOwnerStats() {
       const totalPending = state.pendingRequests.length + state.redeemRequests.length;
+      const totalStampsIssued = state.customers.reduce((sum, c) => sum + (Number(c.lifetimeStamps) || 0), 0);
+      const totalRewardsClaimed = state.customers.reduce((sum, c) => sum + (Number(c.rewardsWon) || 0), 0);
+
       document.getElementById("statPending").textContent = totalPending;
       document.getElementById("statCustomers").textContent = state.customers.length;
-      document.getElementById("statStamps").textContent = state.stampsIssued;
-      document.getElementById("statClaimed").textContent = state.rewardsClaimed;
+      document.getElementById("statStamps").textContent = totalStampsIssued;
+      document.getElementById("statClaimed").textContent = totalRewardsClaimed;
 
       const badge = document.getElementById("requestsTabBadge");
       badge.textContent = totalPending;
@@ -2475,7 +2526,7 @@
                       ${req.isNew ? "New Customer" : `${c.stamps}/${c.target} Stamps`}
                     </span>
                   </div>
-                  <div class="req-meta">Mobile: ${escapeHtml(c.phone)} • Requested ${escapeHtml(req.time)}</div>
+                  <div class="req-meta">${escapeHtml(c.id)} • Mobile: ${escapeHtml(c.phone)} • ${escapeHtml(req.time)}</div>
                 </div>
               </div>
               <div class="req-actions">
@@ -2488,7 +2539,7 @@
 
       const rList = document.getElementById("ownerRedeemList");
       if (state.redeemRequests.length === 0) {
-        rList.innerHTML = `<div class="empty-box">No reward redemption requests yet. Complete a card &amp; tap <strong>Claim at Counter</strong>.</div>`;
+        rList.innerHTML = `<div class="empty-box">No reward redemption requests yet. Complete a card &amp; tap <strong>Claim Reward at Counter</strong>.</div>`;
       } else {
         rList.innerHTML = state.redeemRequests.map(req => {
           const c = getCustomer(req.phone);
@@ -2543,7 +2594,7 @@
       const list = document.getElementById("ownerCustomersList");
 
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty-box">No customer found matching "${escapeHtml(q)}".</div>`;
+        list.innerHTML = `<div class="empty-box">${q ? `No customer found matching "${escapeHtml(q)}".` : "No customers registered yet."}</div>`;
         return;
       }
 
@@ -2560,7 +2611,7 @@
               <div style="flex:1;">
                 <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
                   <strong style="font-size:15px;">${escapeHtml(c.name)}</strong>
-                  <span style="font-size:12px; color:var(--muted);">${escapeHtml(c.phone)}</span>
+                  <span style="font-size:12px; color:var(--muted);">${escapeHtml(c.phone)} • ${escapeHtml(c.id)}</span>
                   ${isOnPhone ? `<span class="vip-badge">On Phone</span>` : ""}
                 </div>
                 <div class="mini-dots">
@@ -2577,6 +2628,7 @@
               <button type="button" class="btn-small dark" onclick="ownerDirectAddStamp('${escapeAttr(c.phone)}')">+1 Stamp</button>
               <button type="button" class="btn-small gold" onclick="openRewardModal('${escapeAttr(c.phone)}')">Edit Reward</button>
               <button type="button" class="btn-small" onclick="switchActiveCustomer('${escapeAttr(c.phone)}')">View Phone</button>
+              <button type="button" class="btn-small danger" onclick="openDeleteCustomerModal('${escapeAttr(c.phone)}')">${TRASH_ICON}<span>Delete</span></button>
             </div>
           </div>`;
       }).join("");
@@ -2610,12 +2662,48 @@
             <span style="font-size:11.5px; color:var(--muted);">${escapeHtml(p.desc)}</span>
             <strong style="font-size:15px; margin-top:4px;">₹${Number(p.price || 0).toLocaleString("en-IN")}</strong>
             <div style="display:flex; gap:6px; margin-top:8px;">
-              <button type="button" class="btn-small gold" style="flex:1;" onclick="openEditProductModal('${escapeAttr(p.id)}')">Edit / Photo</button>
+              <button type="button" class="btn-small gold" style="flex:1; justify-content:center;" onclick="openEditProductModal('${escapeAttr(p.id)}')">Edit / Photo</button>
               <button type="button" class="btn-small danger" onclick="deleteCatalogProduct('${escapeAttr(p.id)}')">Delete</button>
             </div>
           </div>
         </div>
       `).join("");
+    }
+
+    /* ---------------- DELETE CUSTOMER RECORD ---------------- */
+    function openDeleteCustomerModal(phone) {
+      const c = getCustomer(phone);
+      if (!c) return;
+      pendingDeletePhone = c.phone;
+      document.getElementById("deleteCustomerSummary").innerHTML = `
+        <strong>${escapeHtml(c.name)}</strong>
+        <span>Mobile: ${escapeHtml(c.phone)} • Member ID: ${escapeHtml(c.id)} • ${c.stamps}/${c.target} Stamps</span>
+      `;
+      document.getElementById("deleteCustomerModal").classList.add("open");
+    }
+
+    function confirmDeleteCustomer() {
+      if (!pendingDeletePhone) return;
+      const targetPhone = pendingDeletePhone;
+      const deletedCustomer = getCustomer(targetPhone);
+      const deletedName = deletedCustomer ? deletedCustomer.name : "Customer";
+
+      // Remove customer record and all pending/redeem requests
+      state.customers = state.customers.filter(c => c.phone !== targetPhone);
+      state.pendingRequests = state.pendingRequests.filter(r => r.phone !== targetPhone);
+      state.redeemRequests = state.redeemRequests.filter(r => r.phone !== targetPhone);
+
+      // If deleted customer was active on phone preview, reset cleanly to Fresh QR Scan on Home tab
+      if (state.activePhone === targetPhone) {
+        state.activePhone = "";
+        setPhoneTab("home");
+      }
+
+      pendingDeletePhone = "";
+      closeModals();
+      saveState();
+      renderAll();
+      showToast(`Deleted customer record: ${deletedName}`);
     }
 
     /* ---------------- APPROVAL & REWARD LOGIC ---------------- */
@@ -2626,7 +2714,6 @@
       }
       c.stamps += 1;
       c.lifetimeStamps += 1;
-      state.stampsIssued += 1;
 
       const completed = c.stamps >= c.target;
       if (completed) c.scratched = false;
@@ -2714,7 +2801,6 @@
 
       if (c) {
         c.rewardsWon += 1;
-        state.rewardsClaimed += 1;
         c.redeemedHistory = c.redeemedHistory || [];
         c.redeemedHistory.unshift({ reward: c.reward, time: nowTime() });
         c.history.unshift({ text: `Reward Claimed: ${c.reward} ✓`, time: nowTime() });
@@ -2732,9 +2818,43 @@
       }
     }
 
-    /* ---------------- REGISTRATION & LOCKED PROFILE PHOTO MODAL ---------------- */
+    /* ---------------- REGISTRATION VALIDATION & LOCKED PROFILE MODAL ---------------- */
+    function sanitizePhoneInput(el) {
+      el.value = el.value.replace(/\D/g, "").slice(0, 10);
+    }
+
+    function clearRegError(field) {
+      if (field === "name" || field === "all") {
+        document.getElementById("regName").classList.remove("input-invalid");
+        const err = document.getElementById("regNameError");
+        err.textContent = "";
+        err.classList.remove("show");
+      }
+      if (field === "phone" || field === "all") {
+        document.getElementById("regPhone").classList.remove("input-invalid");
+        const err = document.getElementById("regPhoneError");
+        err.textContent = "";
+        err.classList.remove("show");
+      }
+    }
+
+    function showRegError(field, message) {
+      if (field === "name") {
+        document.getElementById("regName").classList.add("input-invalid");
+        const err = document.getElementById("regNameError");
+        err.textContent = message;
+        err.classList.add("show");
+      } else if (field === "phone") {
+        document.getElementById("regPhone").classList.add("input-invalid");
+        const err = document.getElementById("regPhoneError");
+        err.textContent = message;
+        err.classList.add("show");
+      }
+    }
+
     function openRegModal(mode) {
       regMode = mode;
+      clearRegError("all");
       const cust = state.activePhone ? getCustomer(state.activePhone) : null;
       const isEdit = mode === "edit" && Boolean(cust);
 
@@ -2753,7 +2873,6 @@
       nameInput.value = isEdit ? cust.name : "";
       phoneInput.value = isEdit ? cust.phone : "";
 
-      // Strictly lock Name and Mobile Number in Edit Profile mode
       nameInput.disabled = isEdit;
       nameInput.readOnly = isEdit;
       phoneInput.disabled = isEdit;
@@ -2820,9 +2939,9 @@
 
     function submitRegistration(e) {
       e.preventDefault();
+      clearRegError("all");
 
       if (regMode === "edit" && state.activePhone) {
-        // Strictly update ONLY the customer's profile photo — Name & Phone remain locked
         const cust = getCustomer(state.activePhone);
         if (cust) {
           cust.photo = pendingProfilePhoto || "";
@@ -2834,8 +2953,27 @@
         return;
       }
 
-      const name = document.getElementById("regName").value.trim();
+      const name = document.getElementById("regName").value.trim().replace(/\s+/g, " ");
       const phone = document.getElementById("regPhone").value.trim();
+      let hasError = false;
+
+      // Strict Full Name validation: at least 2 alphabetic characters, only letters & spaces
+      const lettersOnlyCount = name.replace(/\s/g, "").length;
+      if (!name || lettersOnlyCount < 2 || !/^[A-Za-z\s]+$/.test(name)) {
+        showRegError("name", "Please enter a valid full name (at least 2 letters, no numbers or symbols).");
+        hasError = true;
+      }
+
+      // Strict Indian 10-digit Mobile Number validation + reject dummy repeated/sequential numbers
+      if (!/^[6-9]\d{9}$/.test(phone)) {
+        showRegError("phone", "Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.");
+        hasError = true;
+      } else if (/^(\d)\1{9}$/.test(phone) || BLOCKED_DUMMY_PHONES.has(phone)) {
+        showRegError("phone", "Dummy or repeated mobile numbers are not allowed. Please enter your real number.");
+        hasError = true;
+      }
+
+      if (hasError) return;
 
       let cust = getCustomer(phone);
       let isNew = false;
@@ -2887,7 +3025,7 @@
       document.getElementById("scratchRewardTitle").textContent = cust.reward;
       document.getElementById("scratchVoucherCode").textContent = cust.voucher;
       document.getElementById("scratchClaimBtn").style.display = cust.scratched ? "flex" : "none";
-      document.getElementById("scratchQuickRevealBtn").style.display = cust.scratched ? "none" : "inline-block";
+      document.getElementById("scratchQuickRevealBtn").style.display = cust.scratched ? "none" : "flex";
       document.getElementById("scratchModal").classList.add("open");
 
       setTimeout(() => initScratchCanvas(cust.scratched), 40);
@@ -2921,7 +3059,6 @@
       scratchCtx.fillStyle = grad;
       scratchCtx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Subtle metallic diagonal sheen lines
       scratchCtx.strokeStyle = "rgba(255,255,255,0.2)";
       scratchCtx.lineWidth = 2;
       for (let x = -canvas.height; x < canvas.width + canvas.height; x += 22) {
@@ -2980,7 +3117,7 @@
       }
       document.getElementById("scratchClaimBtn").style.display = "flex";
       document.getElementById("scratchQuickRevealBtn").style.display = "none";
-      showToast("Reward Revealed! Tap Claim at Counter.");
+      showToast("Reward Revealed! Tap Claim Reward at Counter.");
     }
 
     (function bindScratchEvents() {
@@ -3209,8 +3346,10 @@
       pendingEditImage = "";
       pendingTreatImage = state.defaultTreatImage;
       pendingProfilePhoto = "";
+      pendingDeletePhone = "";
       saveState();
       closeModals();
+      setPhoneTab("home");
       renderAll();
       showToast("Demo data reset ✓");
     }
